@@ -42,17 +42,20 @@ src/
     documents/                    既有网页测试实现，按用例/证据/执行/资源分组
     api/ ai/ source-tests/        接口、模型、源码测试适配
     integrations/dify/            真实工作流连接
-  interfaces/http/<功能>/         按功能分类的HTTP接口
+  interfaces/http|cli|mcp/<功能>/   HTTP、命令行、MCP 入口
   storage/<功能>/                 按功能分类的存储实现
 web/src/
   main.tsx                        网页启动
   assets.d.ts                     资源类型
   app/                            工作台、侧栏、路由和基础样式
-  shared/                         跨页面共享事件与组件
+    styles/base.css               普通工作台页面样式
+    styles/execution-base.css     dify 四个页面样式（含控制室主题覆盖，尚未与 base 合并）
+  shared/                         跨页面共享事件与组件（证据弹窗、modal、toast/confirm、项目选择）
   features/
     execution/                    执行测试、核心链路和结果
+    project-status/               项目状态（指标卡、最新结果、模块表）
     case-scripts/                 用例、脚本、前置、对比和版本
-    run-reports/                  报告及导出
+    run-reports/                  报告列表、详情与导出
     settings/                     设置
     …                             其他既有页面各自独立
 scripts/

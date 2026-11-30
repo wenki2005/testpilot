@@ -27,8 +27,10 @@
 | [authoring/markdown-case-pack.ts](authoring/markdown-case-pack.ts) | markdown case pack | `parseDifyMarkdown`、`formatDifyMarkdown` |
 | [browser/module-browser.ts](browser/module-browser.ts) | 模块执行与浏览器、数据库、授权写入的装配 | `evidenceLoginPage`、`captureMissingDifyFailureEvidence`、`captureDifyBlockedEvidence` |
 | [catalog/module-regression-service.ts](catalog/module-regression-service.ts) | 系统、模块、用例编辑、前置校验和批次调度 | `SystemModuleRegression`、`SystemModuleRegression.list`、`SystemModuleRegression.save` |
+| [chains/core-chain-approval.ts](chains/core-chain-approval.ts) | core chain approval | `ApprovalState`、`ApprovalObservation`、`approvalPollMs` |
 | [chains/core-chain-browser.ts](chains/core-chain-browser.ts) | 审批、库存、锁单、订单、物流链路浏览器核验 | `Row`、`Fixture`、`CorePatch` |
 | [chains/core-chain-store.ts](chains/core-chain-store.ts) | 核心链路任务调度、恢复、结果与截图存储 | `DepartmentCoreChainStore`、`DepartmentCoreChainStore.list`、`DepartmentCoreChainStore.save` |
+| [chains/core-chain-submit-cancel.ts](chains/core-chain-submit-cancel.ts) | core chain submit cancel | `Row`、`JourneyPatch`、`Receipt` |
 | [config/approval-templates.ts](config/approval-templates.ts) | 企微/OA 审批模板、仓库及下游配置基线核验 | `departmentOaTemplateBaseline`、`OaTemplateConfigurationSnapshot`、`verifyDepartmentOaTemplateConfiguration` |
 | [config/test-fixtures.ts](config/test-fixtures.ts) | test fixtures | `DifyCustomerFixture`、`validateDifyCustomerFixtures`、`loadDifyCustomerFixtures` |
 | [evidence/approval-order-readback.ts](evidence/approval-order-readback.ts) | 审批、锁单和订单同单证据核验 | `Row`、`verifyApprovedChainEvidence` |
@@ -43,6 +45,9 @@
 | [exports/export-policy.ts](exports/export-policy.ts) | 导出材料中的凭据与敏感字段检查 | `assertDifyExportSafe` |
 | [exports/script-package.ts](exports/script-package.ts) | 逐模块脚本包组装 | `ScriptPackageContext`、`DifyScriptModuleInput`、`difyPortableRunner` |
 | [notifications/batch-notifier.ts](notifications/batch-notifier.ts) | 批次通知、通知重试和失败信息 | `Payload`、`Transport`、`difyNotificationWebhook` |
+| [resources/case-import-matching.ts](resources/case-import-matching.ts) | case import matching | `normalizeCaseText`、`caseTextSimilarity`、`importArea` |
+| [resources/case-markdown-import.ts](resources/case-markdown-import.ts) | case markdown import | `CaseVersionRow`、`Field`、`cells` |
+| [resources/case-markdown-tree.ts](resources/case-markdown-tree.ts) | case markdown tree | `Priority`、`TreeCase`、`Node` |
 | [resources/case-version-import.ts](resources/case-version-import.ts) | case version import | `Row`、`rows`、`caseVersionInput` |
 | [resources/project-resource-contract.ts](resources/project-resource-contract.ts) | 资源定义、差异与前置引用校验 | `projectResourceSchema`、`ProjectResources`、`ResourceCase` |
 | [resources/resource-directory.ts](resources/resource-directory.ts) | 逐条资源文件读入、摘要和目录边界校验 | `readResourceDirectory` |
@@ -68,4 +73,5 @@
 | [scenarios/orders/welfare-orders.ts](scenarios/orders/welfare-orders.ts) | 福利用途订单场景 | `Row`、`Response`、`Result` |
 | [scenarios/records/application-detail.ts](scenarios/records/application-detail.ts) | 申请明细及审批详情场景 | `Row`、`Result`、`DifyRecordKind` |
 | [scenarios/records/application-list.ts](scenarios/records/application-list.ts) | 申请记录列表和筛选 | `DifyListKind`、`difyListKind`、`reviewDifyList` |
+| [scenarios/records/employee-application-readonly.ts](scenarios/records/employee-application-readonly.ts) | employee application readonly | `employeeApplicationReadOnlyKind`、`reviewEmployeeApplicationReadOnly`、`Row` |
 | [scenarios/scenario-planner.ts](scenarios/scenario-planner.ts) | 只读业务场景的步骤规划与独立性判定 | `DepartmentReadOnlyKind`、`noMatchProbe`、`departmentReadOnlyKind` |

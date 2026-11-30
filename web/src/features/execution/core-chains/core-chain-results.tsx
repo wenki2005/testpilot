@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import type { CoreChain, CoreRun, CoreStatus } from '../../../../../src/domain/regression/core-chain-definitions';
-import Modal from '../../shared/modal';
-import CaseEvidenceDialog from '../../shared/case-evidence-dialog';
+import Modal from '../../../shared/modal';
+import CaseEvidenceDialog from '../../../shared/case-evidence-dialog';
 const names: Record<CoreStatus, string> = { passed: '通过', failed: '失败', blocked: '阻塞', not_executed: '未执行' };
 const evidenceRoot = (location.pathname.startsWith('/dify/') ? '/dify' : '') + '/api/system-module-regression/core-chains';
 type StepView = {

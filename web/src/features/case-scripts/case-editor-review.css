@@ -1,20 +1,25 @@
 /* Review and guidance belong only to the case editor. Button values match execution. */
 .case-script-editor .ce-page-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .case-script-editor button,
-.case-script-editor button.text-button,
 .case-script-editor .footer-actions button,
 .case-script-editor .history-record button,
 .case-script-editor .ce-ai-dialog button{
- display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:28px;padding:3px 11px;border:1px solid #3a83f7;border-radius:4px;background:#3a83f7;color:#fff;font-size:13px;line-height:20px;font-weight:400;white-space:nowrap;
+ display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:32px;padding:5px 13px;border:1px solid #cfd9e8;border-radius:4px;background:#fff;color:#22314b;font-size:13px;line-height:20px;font-weight:400;white-space:nowrap;
 }
+.case-script-editor button.text-button,
+.case-script-editor button.text-button:disabled{border:0;background:transparent;color:#1964f7;padding:2px 0;min-height:0;font-size:13px}
 .case-script-editor button:hover:not(:disabled),
-.case-script-editor button.text-button:hover:not(:disabled),
-.case-script-editor button.primary:hover:not(:disabled){background:#2673e8;border-color:#2673e8;color:#fff}
+.case-script-editor .footer-actions button:hover:not(:disabled){background:#f3f7ff;border-color:#93b7f2;color:#1f5fd6}
+.case-script-editor button.text-button:hover:not(:disabled){background:transparent;border:0;color:#1557c8;text-decoration:underline}
 .case-script-editor button:disabled,
-.case-script-editor button.primary:disabled,
-.case-script-editor button.text-button:disabled{background:#eef0f4;border-color:#e3e6ec;color:#8b94a3;opacity:1;cursor:not-allowed}
-.case-script-editor button.primary{background:#3a83f7;border-color:#3a83f7;color:#fff}
-.case-script-editor .ce-page-actions button.ce-action-selected{background:#2673e8;border-color:#2673e8}
+.case-script-editor .footer-actions button:disabled{background:#f5f7fb;border-color:#e2e8f1;color:#8b94a3;opacity:1;cursor:not-allowed}
+.case-script-editor button.ce-primary,
+.case-script-editor button.primary{background:#3a83f7;border-color:#3a83f7;color:#fff;font-weight:500}
+.case-script-editor button.ce-primary:hover:not(:disabled),
+.case-script-editor button.primary:hover:not(:disabled){background:#2673e8;border-color:#2673e8;color:#fff}
+.case-script-editor button.ce-primary:disabled,
+.case-script-editor button.primary:disabled{background:#eef0f4;border-color:#e3e6ec;color:#8b94a3}
+.case-script-editor .ce-page-actions button.ce-action-selected{background:#eef4ff;border-color:#9dbdf7;color:#1557c8}
 .case-script-editor .ce-change-count{font-size:11px;line-height:17px;min-width:17px;padding:0 4px;border-radius:3px;background:#ffffff26;color:inherit}
 .case-script-editor .scope-tabs button{display:block;min-height:38px;border:0;border-radius:0;padding:9px 5px;color:#47648a;background:#fff}
 .case-script-editor .scope-tabs button.selected{background:#3a83f7;color:#fff}
@@ -102,3 +107,35 @@
 .case-script-editor .ce-ai-content .ce-new-case label{display:grid;gap:4px;font-size:12px;color:#3f5d83}
 .case-script-editor .ce-ai-content .ce-new-case input,.case-script-editor .ce-ai-content .ce-new-case textarea{width:100%;padding:6px 8px;border:1px solid #c3d1e6;border-radius:6px;font:inherit;color:inherit;background:#fff}
 .case-script-editor .ce-ai-content .ce-new-case .ce-page-actions{display:flex;gap:8px;justify-content:flex-end}
+/* 左栏筛选：紧凑型（方案 A） */
+.case-script-editor .directory-filter-row{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:9px}
+.case-script-editor .directory-tools .directory-search{margin-top:0}
+.case-script-editor .scope-tabs{display:inline-flex;grid-template-columns:none;border:1px solid #cfd9e8;border-radius:5px;overflow:hidden;background:#fff}
+.case-script-editor .scope-tabs button{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:0;height:28px;padding:0 10px;border:0;border-radius:0;background:#fff;color:#33415c;font-size:12px;font-weight:400}
+.case-script-editor .scope-tabs button + button{border-left:1px solid #dfe6f0}
+.case-script-editor .scope-tabs button.selected{background:#eef4ff;color:#1557c8;font-weight:600}
+.case-script-editor .scope-tabs button.selected:hover:not(:disabled){background:#e6efff;color:#1557c8}
+.case-script-editor .scope-tabs button span{color:#8496ad;font-size:11px;font-weight:400}
+.case-script-editor .scope-tabs button.selected span{color:#5b7fc7}
+.case-script-editor .review-select{height:28px;padding:0 24px 0 10px;border:1px solid #cfd9e8;border-radius:5px;background-color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238a97a8' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 8px center;color:#33415c;font-size:12px;appearance:none;-webkit-appearance:none;cursor:pointer}
+.case-script-editor .directory-count .text-button{border:0 !important;background:transparent !important;padding:2px 0 !important;min-height:0;color:#1964f7 !important;font-weight:400;font-size:11.5px}
+.case-script-editor .directory-count .text-button:hover:not(:disabled){background:transparent !important;color:#1557c8 !important;text-decoration:underline}
+
+/* 左栏控件尺寸与「来源/路径」按钮一致 + 去掉收起 */
+.case-script-editor .scope-tabs{height:30px;min-height:0;border-radius:6px;border-color:#cfd8e6}
+.case-script-editor .scope-tabs button{height:28px;min-height:0;line-height:28px;padding:0 12px;font-size:13px}
+.case-script-editor .scope-tabs button span{font-size:12px}
+.case-script-editor .review-select{height:30px;min-height:0;border-radius:6px;border-color:#cfd8e6;font-size:13px;padding:0 26px 0 12px}
+.case-script-editor .directory-count{margin-top:10px}
+
+/* ===== 2026-11-30 全站尺寸统一 ===== */
+.case-script-editor .ce-page-actions button{height:32px;min-height:32px;border-radius:4px}
+.case-script-editor .ce-page-actions button.ce-primary{height:38px;min-height:38px;background:#1964f7;border-color:#1964f7}
+.case-script-editor .review-select{height:32px;min-height:0}
+
+/* 保存中 spinner */
+.ce-spinner{display:inline-block;width:12px;height:12px;margin-right:6px;border:2px solid rgba(255,255,255,.5);border-top-color:#fff;border-radius:50%;animation:ce-spin .7s linear infinite;vertical-align:-2px}
+@keyframes ce-spin{to{transform:rotate(360deg)}}
+
+/* 禁用主按钮：浅灰蓝，不再半透明蓝 */
+.case-script-editor .ce-page-actions button.ce-primary:disabled{background:#eef2f8;border-color:#e3e9f2;color:#9aa8bd;opacity:1;cursor:not-allowed}

@@ -3,17 +3,17 @@ import type { CaseEditorCatalog } from '../../../../src/domain/cases/case-script
 import type { SystemModuleState } from '../../../../src/domain/regression/module-catalog-contract';
 import { sidebarProjectEvents } from '../../shared/project-selection';
 import './project-status-page.css';
-import CaseEvidenceDialog from '../shared/case-evidence-dialog';
+import CaseEvidenceDialog from '../../shared/case-evidence-dialog';
 
 const root = (location.pathname.startsWith('/dify/') ? '/dify' : '') + '/api/system-module-regression';
-const phaseNames: Record<string, string> = { completed: '本轮结束', interrupted: '未完成', cancelled: '已取消', running: '执行中', queued: '排队中' };
 async function request<T>(path: string): Promise<T> { const response = await fetch(path); const value = await response.json(); if (!response.ok) throw Error(value.error ?? '读取项目状态失败。'); return value; }
-export default function ProjectStatusPage({ systemId, onNavigate }: { systemId?: string; onNavigate: (page: 'case-scripts' | 'dify-regression' | 'run-reports') => void }) {
+export default function ProjectStatusPage({ systemId, onNavigate }: { systemId?: string; onNavigate: (page: 'case-scripts' | 'dify-regression') => void }) {
     const [state, setState] = useState<SystemModuleState>();
     const [catalog, setCatalog] = useState<CaseEditorCatalog>();
     const [selected, setSelected] = useState(systemId ?? '');
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(true);
+    const [rateSort, setRateSort] = useState<'none' | 'desc' | 'asc'>('none');
     const activeSystemId = selected || state?.systems[0]?.id || '';
     useEffect(() => { if (systemId && systemId !== selected) setSelected(systemId); }, [systemId]);
     useEffect(() => { let live = true; request<SystemModuleState>(root).then(next => { if (!live) return; setState(next); setSelected(current => current || next.systems[0]?.id || ''); }).catch(e => live && setError((e as Error).message)).finally(() => live && setLoading(false)); return () => { live = false; }; }, []);
@@ -24,8 +24,6 @@ export default function ProjectStatusPage({ systemId, onNavigate }: { systemId?:
     const cases = catalog?.cases ?? [];
     const pending = cases.filter(item => item.scriptReview?.status === 'pending').length;
     // 待核对里还有一部分是空脚本，它们不是“核对后能跑”，而是根本没有步骤可执行
-    const latestRun = useMemo(() => state?.batches.filter(item => item.systemId === activeSystemId).sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt))[0], [state, activeSystemId]);
-    const latestRunCount = latestRun?.entries.reduce((total, entry) => total + (entry.selectedCaseIds?.length ?? entry.caseCount), 0) ?? 0;
     // 每条用例取它最近一次的执行结果（跨批次合并，重跑只保留最后一次）
     const latestByCase = useMemo(() => {
         const merged = new Map<string, { status: string; at: number; detail?: string; title?: string; runId?: string; evidence?: string; moduleName?: string }>();
@@ -62,6 +60,12 @@ export default function ProjectStatusPage({ systemId, onNavigate }: { systemId?:
         }).filter(row => row.total > 0).sort((a, b) => (position.get(a.id) ?? 0) - (position.get(b.id) ?? 0));
         return { ...tally, rows, covered: cases.length - tally.not_executed - tally.never };
     }, [cases, modules, latestByCase]);
+    const sortedRows = useMemo(() => {
+        if (rateSort === 'none') return latest.rows;
+        const rate = (row: typeof latest.rows[number]) => row.total ? row.passed / row.total : 0;
+        return [...latest.rows].sort((a, b) => (rateSort === 'desc' ? -1 : 1) * (rate(a) - rate(b)));
+    }, [latest, rateSort]);
+    const showNotExecuted = latest.not_executed > 0;
     const failedCases = useMemo(() => cases
         .map(c => ({ id: c.id, title: c.title, ...(latestByCase.get(c.id) ?? {}) }))
         .filter(c => c.status === 'failed')
@@ -86,45 +90,42 @@ export default function ProjectStatusPage({ systemId, onNavigate }: { systemId?:
         { key: 'not_executed', label: '未执行', className: 'not-executed' },
         { key: 'never', label: '从未运行', className: 'never' }
     ] as const;
-    if (loading && !state) return <section className="project-status-page"><div className="project-status-empty">正在读取项目状态…</div></section>;
+    if (loading && !state) return <section className="project-status-page"><div className="project-status-empty">正在加载…</div></section>;
     return <section className="project-status-page" aria-label="项目状态">
-      <header className="project-status-top"><div><span className="project-status-crumb">部门申样测试 / 项目状态</span><h1>{system?.name ?? '当前测试项目'}</h1></div><div className="project-status-actions"><button type="button" className="project-status-primary" onClick={() => window.location.reload()}>刷新</button></div></header>
+      <header className="project-status-top"><h1>{system?.name ?? '当前测试项目'}</h1><div className="project-status-actions"><button type="button" className="project-status-primary" onClick={() => window.location.reload()}>刷新</button></div></header>
       {error && <div className="project-status-error" role="alert">{error}</div>}
-      <div className="project-status-heading"><div><h2>项目状态</h2></div></div>
-      <div className="project-status-metrics"><div><strong>{cases.length || '—'}</strong><span>用例</span></div><div><strong>{modules.length || '—'}</strong><span>模块</span></div><div><strong>{catalog?.chains.length || '—'}</strong><span>核心链路</span></div><div className={pending ? 'warning' : ''}><strong>{pending || 0}</strong><span>脚本待核对</span></div></div>
+      <div className="project-status-metrics"><button type="button" onClick={() => onNavigate('case-scripts')}><strong>{cases.length || '—'}</strong><span>用例</span></button><button type="button" onClick={() => onNavigate('dify-regression')}><strong>{modules.length || '—'}</strong><span>模块</span></button><button type="button" onClick={() => onNavigate('dify-regression')}><strong>{catalog?.chains.length || '—'}</strong><span>核心链路</span></button><button type="button" className={pending ? 'warning' : ''} onClick={() => { const url = new URL(location.href); url.searchParams.set('review', 'pending'); history.replaceState(null, '', url); onNavigate('case-scripts'); }} title="只看脚本待核对的用例"><strong>{pending || 0}</strong><span>脚本待核对</span></button></div>
       <section className="project-status-panel project-status-latest" aria-label="最新测试结果">
         <div className="project-status-latest-head">
-          <div><h3>最新测试结果</h3></div>
-          <span className="project-status-latest-stamp">{latest.at ? `最近执行 ${new Date(latest.at).toLocaleString('zh-CN', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })}` : '还没有执行记录'}</span>
+          <h3>最新测试结果</h3>
+          <span className="project-status-latest-stamp">{latest.at ? `${new Date(latest.at).toLocaleString('zh-CN', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })}` : '还没有执行记录'}</span>
         </div>
         <div className="project-status-tiles">
-          {statusSegments.map(segment => {
+          {statusSegments.filter(segment => segment.key !== 'not_executed' || latest.not_executed > 0).map(segment => {
             const clickable = latest[segment.key] > 0;
             const open = () => { if (segment.key === 'failed') setFailedOpen(true); else if (segment.key === 'blocked') setBlockedOpen(true); else setOtherOpen(segment.key); };
-            return <div key={segment.key} role={clickable ? 'button' : undefined} tabIndex={clickable ? 0 : undefined} onClick={() => clickable && open()} onKeyDown={e => { if (clickable && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(); } }} className={`project-status-tile ${segment.className}${clickable ? ' project-status-tile-clickable' : ''}`}><strong>{latest[segment.key]}</strong><span>{segment.label}</span>{clickable && <em>点击查看</em>}</div>;
+            return <div key={segment.key} role={clickable ? 'button' : undefined} tabIndex={clickable ? 0 : undefined} onClick={() => clickable && open()} onKeyDown={e => { if (clickable && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(); } }} className={`project-status-tile ${segment.className}${clickable ? ' project-status-tile-clickable' : ''}`}><strong>{latest[segment.key]}</strong><span>{segment.label}</span></div>;
         })}
         </div>
-        {cases.length > 0 && <div className="project-status-progress" role="img" aria-label={statusSegments.map(segment => `${segment.label} ${latest[segment.key]}`).join('，')}>
-          {statusSegments.filter(segment => latest[segment.key] > 0).map(segment => <i key={segment.key} className={segment.className} style={{ width: `${(latest[segment.key] / cases.length) * 100}%` }}/>)}
-        </div>}
         
         {latest.rows.length > 0 && <table className="project-status-table">
-          <thead><tr><th>模块</th><th>用例</th><th>通过</th><th>失败</th><th>阻塞</th><th>未执行</th><th>未运行</th></tr></thead>
-          <tbody>{latest.rows.map(row => <tr key={row.id}>
-            <td>{row.name}</td><td>{row.total}</td>
-            <td className="passed">{row.passed}</td><td className="failed">{row.failed}</td>
-            <td className="blocked">{row.blocked}</td><td className="not-executed">{row.not_executed}</td>
-            <td className="never">{row.never}</td>
+          <thead><tr><th>模块</th><th className="ps-num">用例</th><th className="ps-num">通过</th><th className="ps-num">失败</th><th className="ps-num">阻塞</th>{showNotExecuted && <th className="ps-num">未执行</th>}<th className="ps-num">未运行</th><th className="ps-num ps-sortable" title="按通过率排序" onClick={() => setRateSort(value => value === 'none' ? 'desc' : value === 'desc' ? 'asc' : 'none')}>通过率 <span className="ps-caret">{rateSort === 'desc' ? '↓' : rateSort === 'asc' ? '↑' : '↕'}</span></th></tr></thead>
+          <tbody>{sortedRows.map(row => <tr key={row.id}>
+            <td>{row.name}</td><td className="ps-num">{row.total}</td>
+            <td className={"ps-num " + (row.passed ? "passed" : "ps-zero")}>{row.passed}</td><td className={"ps-num " + (row.failed ? "failed" : "ps-zero")}>{row.failed}</td>
+            <td className={"ps-num " + (row.blocked ? "blocked" : "ps-zero")}>{row.blocked}</td>{showNotExecuted && <td className={"ps-num " + (row.not_executed ? "not-executed" : "ps-zero")}>{row.not_executed}</td>}
+            <td className={"ps-num " + (row.never ? "never" : "ps-zero")}>{row.never}</td>
+            <td className="ps-num"><span className="ps-rate"><span className="ps-rate-track"><i style={{ width: (row.total ? Math.round((row.passed / row.total) * 100) : 0) + "%" }}/></span><b>{row.total ? Math.round((row.passed / row.total) * 100) : 0}%</b></span></td>
           </tr>)}</tbody>
         </table>}
       </section>
       {otherOpen && (() => { const list = otherOpen === 'passed' ? passedCases : otherOpen === 'not_executed' ? notExecutedCases : neverCases; const title = otherOpen === 'passed' ? '通过用例' : otherOpen === 'not_executed' ? '未执行用例' : '从未运行用例'; return <div className="ps-mask" role="presentation" onClick={() => { setOtherOpen(''); setOtherDetail(undefined); }}>
         <div className="ps-modal" role="dialog" aria-label={title} onClick={e => e.stopPropagation()}>
-          <header><h3>{title} <span className="ps-tag">{list.length} 条</span></h3><button type="button" onClick={() => { setOtherOpen(''); setOtherDetail(undefined); }}>关闭</button></header>
+          <header><h3>{title} <span className={'ps-tag ' + (otherOpen === 'passed' ? 'pass' : 'never')}>{list.length} 条</span></h3><button type="button" onClick={() => { setOtherOpen(''); setOtherDetail(undefined); }}>关闭</button></header>
           <div className="ps-body"><table className="ps-table"><thead><tr><th style={{ width: 84 }}>编号</th><th>用例</th><th style={{ width: 190 }}>结果</th><th style={{ width: 60 }}/></tr></thead><tbody>
             {list.map(item => <tr key={item.id}><td>{item.id.replace('xmind-', '')}</td><td>{item.title}</td><td className={otherOpen === 'passed' ? 'ps-reason ps-pass' : 'ps-reason'}>{otherOpen === 'passed' ? '通过' : (item.detail ?? '—')}</td><td><button type="button" className="ps-link" onClick={() => setOtherDetail(item.id)}>查看</button></td></tr>)}
           </tbody></table></div>
-          <footer><span>共 {list.length} 条</span><span>点「查看」看结果与截图</span></footer>
+          <footer><span>共 {list.length} 条</span></footer>
         </div>
       </div>; })()}
       {otherDetail && <CaseEvidenceDialog
@@ -135,7 +136,7 @@ export default function ProjectStatusPage({ systemId, onNavigate }: { systemId?:
       />}
       {failedOpen && <div className="ps-mask" role="presentation" onClick={() => { setFailedOpen(false); setFailedDetail(undefined); }}>
         <div className="ps-modal" role="dialog" aria-label="失败用例" onClick={e => e.stopPropagation()}>
-          <header><h3>失败用例 <span className="ps-tag">{failedCases.length} 条</span></h3><button type="button" onClick={() => { setFailedOpen(false); setFailedDetail(undefined); }}>关闭</button></header>
+          <header><h3>失败用例 <span className="ps-tag fail">{failedCases.length} 条</span></h3><button type="button" onClick={() => { setFailedOpen(false); setFailedDetail(undefined); }}>关闭</button></header>
           <div className="ps-body">
             <table className="ps-table">
               <thead><tr><th style={{ width: 84 }}>编号</th><th>用例</th><th style={{ width: 190 }}>失败原因</th><th style={{ width: 60 }}/></tr></thead>
@@ -149,12 +150,12 @@ export default function ProjectStatusPage({ systemId, onNavigate }: { systemId?:
               </tbody>
             </table>
           </div>
-          <footer><span>共 {failedCases.length} 条</span><span>点「查看」看失败原因与截图</span></footer>
+          <footer><span>共 {failedCases.length} 条</span></footer>
         </div>
       </div>}
       {blockedOpen && <div className="ps-mask" role="presentation" onClick={() => { setBlockedOpen(false); setBlockedDetail(undefined); }}>
         <div className="ps-modal" role="dialog" aria-label="阻塞用例" onClick={e => e.stopPropagation()}>
-          <header><h3>阻塞用例 <span className="ps-tag">{blockedCases.length} 条</span></h3><button type="button" onClick={() => { setBlockedOpen(false); setBlockedDetail(undefined); }}>关闭</button></header>
+          <header><h3>阻塞用例 <span className="ps-tag block">{blockedCases.length} 条</span></h3><button type="button" onClick={() => { setBlockedOpen(false); setBlockedDetail(undefined); }}>关闭</button></header>
           <div className="ps-body">
             <table className="ps-table">
               <thead><tr><th style={{ width: 84 }}>编号</th><th>用例</th><th style={{ width: 190 }}>阻塞原因</th><th style={{ width: 60 }}/></tr></thead>
@@ -162,13 +163,13 @@ export default function ProjectStatusPage({ systemId, onNavigate }: { systemId?:
                 {blockedCases.map(item => <tr key={item.id}>
                   <td>{item.id.replace('xmind-', '')}</td>
                   <td>{item.title}</td>
-                  <td className="ps-reason">{item.detail ?? '—'}</td>
+                  <td className="ps-reason ps-block-reason">{item.detail ?? '—'}</td>
                   <td><button type="button" className="ps-link" onClick={() => setBlockedDetail(item.id)}>查看</button></td>
                 </tr>)}
               </tbody>
             </table>
           </div>
-          <footer><span>共 {blockedCases.length} 条</span><span>点「查看」看阻塞原因</span></footer>
+          <footer><span>共 {blockedCases.length} 条</span></footer>
         </div>
       </div>}
       {blockedDetail && <CaseEvidenceDialog
@@ -183,12 +184,5 @@ export default function ProjectStatusPage({ systemId, onNavigate }: { systemId?:
         onChange={next => setFailedDetail(failedCases[next]?.id)}
         onClose={() => setFailedDetail(undefined)}
       />}
-      <div className="project-status-recent-inline">
-        <span className="project-status-recent-label">最近运行</span>
-        {latestRun ? (<><b>{latestRun.scope === 'core' ? '核心链路' : latestRun.scope === 'custom' ? '自选用例' : '全部用例'} · {latestRunCount} 条</b>
-          <span>{new Date(latestRun.createdAt).toLocaleString('zh-CN', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })} · {phaseNames[latestRun.phase] ?? latestRun.phase}</span>
-          <button type="button" className="project-status-inline-link" onClick={() => onNavigate('run-reports')}>打开运行报告</button></>)
-          : <span className="project-status-muted">暂无运行记录</span>}
-      </div>
     </section>;
 }

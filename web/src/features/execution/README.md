@@ -12,11 +12,12 @@
 
 | 文件 | 用途 | 主要入口 |
 | --- | --- | --- |
-| [core-chains/core-chain-results.tsx](core-chains/core-chain-results.tsx) | 核心链路按顺序展示步骤结果 | `Counts`、`CountsView`、`CoreChainResults` |
+| [core-chains/core-chain-results.tsx](core-chains/core-chain-results.tsx) | 核心链路按顺序展示步骤结果 | `StepView`、`CoreChainResults` |
 | [core-chains/core-chain-selector.tsx](core-chains/core-chain-selector.tsx) | 核心链路选择及启动入口 | `api`、`DepartmentCoreChains`、`perform` |
 | [core-chains/core-chains.css](core-chains/core-chains.css) | core chains（页面样式） |  |
+| [cross-module-results.tsx](cross-module-results.tsx) | cross module results | `ResultRow`、`CrossModuleResults` |
 | [execution-page.css](execution-page.css) | 执行测试主页面：范围、模块、批次和执行结果（页面样式） |  |
-| [execution-page.tsx](execution-page.tsx) | 执行测试主页面：范围、模块、批次和执行结果 | `api`、`Modal`、`CasePack` |
+| [execution-page.tsx](execution-page.tsx) | 执行测试主页面：范围、模块、批次和执行结果 | `api`、`CasePack`、`ReportExport` |
 | [latest-case-results.ts](latest-case-results.ts) | 按版本读取逐条最新结果 | `CaseResult`、`LatestResult`、`LatestModuleResults` |
 | [module-preview/module-workbench.css](module-preview/module-workbench.css) | module workbench（页面样式） |  |
 | [module-preview/module-workbench.tsx](module-preview/module-workbench.tsx) | module workbench | `Module`、`Job`、`State` |

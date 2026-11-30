@@ -346,3 +346,165 @@
 
 /* hide-run-details */
 .sm-run-information{display:none !important}
+
+/* ===== 执行测试页：卡片式布局（2026-11-27） ===== */
+.app-shell.agent-shell .workspace>.sm-workbench{max-width:none;width:100%}
+.sm-workbench{background:#f7f8fb;padding:24px 36px 48px}
+.sm-workbench .sm-title{margin-bottom:18px}
+.sm-workbench .sm-title h1{font-size:24px;font-weight:700}
+.sm-workbench .sm-card{background:#fff;border:1px solid #e6ebf3;border-radius:10px;padding:14px 20px 16px;margin:0 0 14px}
+.sm-workbench .sm-card-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.sm-workbench .sm-card-title{font-size:15px;font-weight:600;color:#16223c;margin:0}
+.sm-workbench .sm-card-action{margin-left:auto}
+.sm-workbench .sm-account>button:not(.sm-add-account):not(.sm-link){background:#fff;border-color:#cfd9e8;color:#22314b}
+.sm-workbench .sm-account>button:not(.sm-add-account):not(.sm-link):hover:not(:disabled){background:#f3f7ff;border-color:#93b7f2;color:#1557c8}
+.sm-workbench .sm-account .sm-add-account{background:#fff!important;border:1px solid #cfd9e8!important;color:#22314b!important;font-weight:400!important}
+.sm-workbench .sm-account .sm-add-account:hover:not(:disabled){background:#f3f7ff!important;border-color:#93b7f2!important;color:#1557c8!important}
+.sm-workbench .sm-env-row,
+.sm-workbench .sm-config-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:7px 0}
+.sm-workbench .sm-field-label{font-size:14px;color:#5a6880;white-space:nowrap}
+.sm-workbench .sm-env-row .sm-system-name,
+.sm-workbench .sm-env-row .sm-account{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;flex:0 0 auto;width:auto;border:0;padding:0;min-height:0}
+.sm-workbench .sm-env-row .sm-account>button:first-of-type{margin-left:0}
+.sm-workbench .sm-field-range{margin-left:26px}
+.sm-workbench .sm-env-row .sm-system-name>select,
+.sm-workbench .sm-env-row .sm-account>select{width:230px;max-width:100%}
+.sm-workbench .sm-env-actions{margin-left:auto;display:flex;align-items:center;gap:10px}
+.sm-workbench .sm-ghost{background:#fff;border:1px solid #cfd9e8;color:#22314b}
+.sm-workbench .sm-ghost:hover:not(:disabled){background:#f3f7ff;border-color:#93b7f2;color:#1557c8}
+.sm-workbench .sm-config-row>.sm-history{display:flex;align-items:center;gap:10px;flex:0 1 auto;width:auto;min-width:0;border:0;padding:0;min-height:0}
+.sm-workbench .sm-config-row>.sm-history>select{width:380px;max-width:100%}
+.sm-workbench .sm-history>a{margin-left:0}
+.sm-workbench .sm-hidden-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sm-workbench .sm-skip-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sm-workbench .sm-skip-row>label{display:inline-flex;align-items:center;gap:8px;padding:5px 13px;border:1px solid #dfe6f0;border-radius:999px;background:#fff;color:#33445c;font-size:13px;cursor:pointer}
+.sm-workbench .sm-skip-row>label:has(input:checked){border-color:#9dbdf7;background:#eef4ff;color:#1557c8;font-weight:500}
+.sm-workbench .sm-skip-row>label input{margin:0;width:15px;height:15px}
+.sm-workbench .sm-config-row .core-execution-selector{display:flex;align-items:center;gap:12px;margin:0;padding:0;border:0}
+.sm-workbench .sm-link{background:none;border:0;color:#1964f7;padding:0;min-height:0}
+.sm-workbench .sm-link:hover:not(:disabled){background:none;border:0;color:#1557c8;text-decoration:underline}
+.sm-workbench .core-journeys{background:#fff;border:1px solid #e6ebf3;border-radius:10px;padding:14px 20px 0;margin:0}
+.sm-workbench .core-journeys>.sm-heading{margin:0 0 14px}
+.sm-workbench .core-journeys>.sm-heading h2{font-size:19px;font-weight:600}
+.sm-workbench .core-journeys th{background:#f6f8fb}
+.sm-workbench .core-journeys .sm-table{border:0}
+.sm-workbench .core-journeys .core-chain-name{font-weight:500}
+.sm-workbench .core-run-meta{margin:4px -20px 0;padding:12px 20px;background:#fff;border-top:1px solid #e6ebf3;border-radius:0 0 10px 10px;font-size:13px}
+.sm-workbench .core-run-meta>.sm-primary{margin-left:auto;min-height:36px;padding:6px 20px}
+.sm-workbench .core-journeys td:nth-child(4) strong{display:inline-block;margin-right:10px}
+.sm-workbench .core-journeys .core-step-summary{margin:0;max-width:none}
+.sm-workbench .core-journeys .core-step-summary:empty{display:none}
+.sm-workbench section[aria-label="固定模块"]{background:#fff;border:1px solid #e6ebf3;border-radius:10px;padding:14px 20px 0;margin-bottom:14px}
+.sm-workbench .sm-launch{position:sticky;bottom:0;display:flex;align-items:center;gap:14px;margin:auto -36px 0;padding:13px 36px;background:#fff;border-top:1px solid #e6ebf3;z-index:6;font-size:14px;color:#33415c}
+.sm-workbench .sm-launch .sm-run-controls{margin-left:auto;display:flex;align-items:center;gap:16px}
+.sm-workbench .sm-launch .sm-scope-field{font-size:13px;color:#5a6880}
+.sm-workbench .sm-launch .sm-primary{min-height:38px;padding:8px 24px;font-size:14px;font-weight:500}
+@media(max-width:1100px){.sm-workbench .sm-launch{margin-left:-24px;margin-right:-24px;padding-left:24px;padding-right:24px}}
+@media(max-width:700px){.sm-workbench .sm-launch{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}}
+.sm-workbench section[aria-label="固定模块"] .sm-actions>button{background:#fff;border-color:#cfd9e8;color:#22314b}
+.sm-workbench section[aria-label="固定模块"] .sm-actions>button:hover:not(:disabled){background:#f3f7ff;border-color:#93b7f2;color:#1557c8}
+
+/* 下拉框不再画外圈焦点框：只把边框变蓝，键盘 Tab 仍有可见焦点 */
+.sm-workbench select:focus,
+.sm-workbench select:focus-visible{outline:none;outline-offset:0;box-shadow:none;border-color:#1964f7}
+.sm-workbench .sm-env-row .sm-system-name>select:focus,
+.sm-workbench .sm-env-row .sm-account>select:focus{border-color:#1964f7}
+
+/* 步骤进度小块与行高 */
+.sm-workbench .sm-page-action{margin-left:auto}
+.sm-workbench .sm-table td{padding-top:10px;padding-bottom:10px}
+.sm-workbench .core-journeys th{padding-top:10px;padding-bottom:10px}
+.sm-workbench .core-journeys td{padding-top:10px;padding-bottom:10px}
+.sm-workbench .core-step-segs{display:flex;align-items:center;gap:3px;height:18px}
+.sm-workbench .core-step-seg{display:block;width:16px;height:8px;border-radius:2px;background:#e3e8f0;font-style:normal}
+.sm-workbench .core-step-seg.passed{background:#1f9d55}
+.sm-workbench .core-step-seg.failed{background:#d92d20}
+.sm-workbench .core-step-seg.blocked{background:#e79a2f}
+
+.sm-workbench .core-journeys .core-chain-name:hover{color:#1964f7;text-decoration:underline;text-underline-offset:3px}
+
+/* 账号行：动作靠右，卡片不空 */
+.sm-workbench .sm-env-row .sm-account{flex:1 1 auto;min-width:0}
+.sm-workbench .sm-env-row .sm-account>button:first-of-type{margin-left:auto}
+.sm-workbench .core-run-meta>.sm-primary{min-height:38px;padding:8px 22px}
+.sm-workbench section[aria-label="固定模块"] .sm-launch .sm-primary{min-height:38px;padding:8px 22px}
+
+/* 页面级底部操作条 + 隐藏表头 */
+.sm-workbench{display:flex;flex-direction:column;padding-bottom:0}
+.sm-workbench .sm-page-bar{position:sticky;bottom:0;display:flex;align-items:center;gap:14px;margin:auto -36px 0;padding:13px 36px;background:#fff;border-top:1px solid #e6ebf3;z-index:6;font-size:14px;color:#33415c}
+.sm-workbench .sm-page-bar strong{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
+.sm-workbench .sm-page-bar-spacer{flex:1}
+.sm-workbench .sm-page-bar .sm-primary{min-height:38px;padding:8px 24px;font-size:14px;font-weight:500}
+.sm-workbench .sm-thead-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sm-workbench .sm-select-all{display:inline-flex;align-items:center;gap:7px;margin-left:16px;font-size:13px;color:#5a6880;cursor:pointer}
+.sm-workbench .sm-skip-row>label{position:relative}
+.sm-workbench .sm-skip-row>label input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.sm-workbench .sm-skip-row>label:focus-within{outline:2px solid #9bc0ff;outline-offset:2px}
+@media(max-width:1100px){.sm-workbench .sm-page-bar{margin-left:-24px;margin-right:-24px;padding-left:24px;padding-right:24px}}
+@media(max-width:700px){.sm-workbench .sm-page-bar{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}}
+
+/* 核心用例表：按「全部用例」的模块表尺寸对齐 */
+.sm-workbench .core-journeys .core-chain-name{font-size:14px;font-weight:400;line-height:1.6}
+.sm-workbench .core-journeys .core-chain-name>span{font-size:14px;font-weight:400;color:#64748f}
+.sm-workbench .core-journeys td:nth-child(4){padding-top:10px;padding-bottom:10px}
+.sm-workbench .core-journeys .sm-select-all{font-size:13px}
+
+/* 核心用例表列宽与模块表一致 */
+.sm-workbench .core-journeys th:nth-child(3){width:130px}
+.sm-workbench .core-journeys th:nth-child(4){width:250px}
+.sm-workbench .core-journeys th:last-child{width:108px}
+.sm-workbench .core-journeys th:nth-child(3),.sm-workbench .core-journeys td:nth-child(3){padding-left:14px}
+
+/* 两个范围的底部条统一 */
+.sm-workbench .sm-launch>span[aria-live]{font-size:14px;color:#33415c}
+.sm-workbench .sm-launch strong{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
+
+/* 账号登录状态改成和结果一致的胶囊 */
+.sm-workbench .sm-connection{padding:2px 10px;border-radius:999px;font-size:13px;background:#f1f4f9;color:#5b6b82}
+.sm-workbench .sm-connection-connected{background:#e8faef;color:#087f3f}
+.sm-workbench .sm-connection-pending{background:#fff2df;color:#b54708}
+
+/* 模块行标签不再把行撑成两行 */
+
+/* 表格行 hover 与结果数字字重 */
+.sm-workbench tbody tr:hover{background:#fafbfe}
+.sm-workbench .sm-selected:hover td{background:#f7faff}
+.sm-workbench .core-journeys td strong{font-weight:400;color:#16223c}
+
+/* 自选用例空状态提示 */
+.sm-workbench .sm-empty-hint{margin:0 0 10px;font-size:13px;color:#5a6880}
+
+/* 表格里的行内操作做成描边按钮 */
+/* 行内操作按钮：与运行报告的「查看」按钮完全同款 */
+.sm-workbench .sm-table .sm-link{display:inline-flex;align-items:center;justify-content:center;height:30px;padding:0 16px;border:1px solid #2f7cf6;border-radius:6px;background:#fff;color:#2f7cf6;font-size:13px;line-height:28px}
+.sm-workbench .sm-table .sm-link:hover:not(:disabled){background:#e8f1ff;border-color:#1f5fd6;color:#1f5fd6;text-decoration:none}
+.sm-workbench .sm-table .sm-link:disabled{background:#f7f9fc;border-color:#e2e8f1;color:#9aa8bb}
+
+/* ===== 2026-11-30 全站尺寸统一 ===== */
+.sm-workbench{padding:24px 32px 0;min-height:calc(100vh / 1.2 - 62px)}
+.sm-workbench select{height:32px;min-height:0;padding:4px 28px 4px 10px}
+.sm-workbench .sm-ghost{height:32px;min-height:0;padding:0 12px}
+.sm-workbench .sm-primary,.sm-workbench .sm-primary:not(:disabled){background:#1964f7;border-color:#1964f7}
+.sm-workbench .sm-page-bar .sm-primary{height:38px;min-height:38px;padding:0 20px}
+
+/* 行高统一：执行测试 */
+.sm-workbench .core-journeys tbody td,.sm-workbench section[aria-label="固定模块"] tbody td{padding-top:8px;padding-bottom:8px}
+
+/* 新账号文字按钮 / 停止运行红色 / 行内按钮 32 */
+.sm-workbench .sm-add-account{background:none !important;border:0 !important;color:#1964f7 !important;padding:0 2px !important;min-height:0 !important;font-weight:400 !important}
+.sm-workbench .sm-live-actions button{background:#fff;border:1px solid #e6b4b0;color:#c81e1e}
+.sm-workbench .sm-live-actions button:hover:not(:disabled){background:#fdf1f0;border-color:#d98b85;color:#c81e1e}
+.sm-workbench .sm-table .sm-link{height:32px;min-height:32px;padding:0 16px}
+
+/* 新账号改为文字按钮（覆盖） */
+.sm-workbench .sm-account .sm-add-account{background:none !important;border:0 !important;color:#1964f7 !important;padding:0 2px !important;min-height:0 !important;font-weight:400 !important}
+.sm-workbench .sm-account .sm-add-account:hover:not(:disabled){background:none !important;border:0 !important;color:#1557c8 !important;text-decoration:underline}
+
+/* 账号区并入运行设置 + 检查中 spinner */
+.sm-card-config .sm-env-row{padding-bottom:14px;border-bottom:1px solid #eef2f8;margin-bottom:2px}
+.sm-spinner{display:inline-block;width:12px;height:12px;margin-right:6px;border:2px solid #cfd9e8;border-top-color:#2f7cf6;border-radius:50%;animation:sm-spin .7s linear infinite;vertical-align:-2px}
+@keyframes sm-spin{to{transform:rotate(360deg)}}
+
+/* 禁用主按钮：浅灰蓝，不再半透明蓝 */
+.sm-workbench .sm-primary:disabled{background:#eef2f8;border-color:#e3e9f2;color:#9aa8bd;opacity:1;cursor:not-allowed}
+.sm-workbench .sm-page-bar .sm-primary:disabled{background:#eef2f8;border-color:#e3e9f2;color:#9aa8bd;opacity:1}

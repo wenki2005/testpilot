@@ -138,3 +138,80 @@
 .project-status-primary:hover,.project-status-primary:active,.project-status-primary:focus,.project-status-primary:focus-visible{background:#2f7cf6 !important;border-color:#2f7cf6 !important;color:#fff !important;outline:none !important}
 
 .ps-reason.ps-pass{color:#15803d !important}
+
+/* ===== 2026-11-27 项目状态改版：精简、放大、右对齐 ===== */
+.app-shell.agent-shell .workspace>.project-status-page{max-width:none;width:100%}
+.project-status-page{padding:26px 32px 36px;font-size:14px;color:#16223c;background:#f7f8fb}
+.project-status-top{margin:0 0 20px;padding:0 0 0;border:0;align-items:center}
+.project-status-top h1{font-size:26px;line-height:1.3;color:#16223c}
+.project-status-crumb,.project-status-heading{display:none}
+.project-status-primary{height:36px;padding:0 18px;border-radius:4px;font-size:14px;font-weight:500;background:#1964f7;border:1px solid #1964f7;color:#fff}
+.project-status-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 16px}
+.project-status-metrics>div{border:1px solid #e6ebf3;border-radius:10px;padding:16px 18px;background:#fff;box-shadow:none}
+.project-status-metrics strong{display:block;font-size:30px;line-height:1.1;color:#1d5db4;font-weight:700;font-variant-numeric:tabular-nums}
+.project-status-metrics span{margin-top:6px;font-size:14px;color:#5a6880}
+.project-status-metrics .warning strong{color:#b54708}
+.project-status-panel{border:1px solid #e6ebf3;border-radius:10px;background:#fff;padding:18px 20px 10px;box-shadow:none}
+.project-status-latest-head{display:flex;align-items:baseline;gap:12px;margin:0 0 16px}
+.project-status-latest-head h3{font-size:16px;font-weight:600;color:#16223c}
+.project-status-latest-stamp{font-size:14px;color:#5a6880}
+.project-status-tiles{display:flex;gap:12px;margin:0 0 16px}
+.project-status-tile{flex:1;min-width:0;border:0;border-radius:8px;padding:12px 14px;background:#eef0f4}
+.project-status-tile strong{display:block;font-size:24px;line-height:1.2;font-weight:700;font-variant-numeric:tabular-nums}
+.project-status-tile span{display:block;margin-top:2px;font-size:13px}
+.project-status-tile em{display:none}
+.project-status-tile.passed{background:#e8faef;color:#087f3f}
+.project-status-tile.failed{background:#fdecec;color:#c81e1e}
+.project-status-tile.blocked{background:#fff2df;color:#b54708}
+.project-status-tile.not-executed{background:#eef0f4;color:#596579}
+.project-status-tile.never{background:#eef0f4;color:#596579}
+.project-status-tile-clickable{cursor:pointer}
+.project-status-table{width:100%;border-collapse:collapse;table-layout:fixed}
+.project-status-table th{background:#f6f8fb;color:#526078;font-size:13px;font-weight:500;padding:10px 12px;text-align:left;border:0}
+.project-status-table td{padding:11px 12px;border-top:1px solid #eef2f8;border-bottom:0;font-size:14px;color:#33415c}
+.project-status-table tbody tr:hover td{background:#fafbfe}
+.project-status-table th.ps-num,.project-status-table td.ps-num{text-align:right;font-variant-numeric:tabular-nums}
+.project-status-table td.passed{color:#087f3f;font-weight:600}
+.project-status-table td.failed{color:#c81e1e}
+.project-status-table td.blocked{color:#b54708}
+.project-status-table td.never,.project-status-table td.not-executed{color:#596579}
+.project-status-table td.ps-zero{color:#c8d0dc}
+.ps-rate{display:inline-flex;align-items:center;justify-content:flex-end;gap:8px}
+.ps-rate-track{display:block;width:54px;height:5px;border-radius:3px;background:#eef1f6;overflow:hidden}
+.ps-rate-track i{display:block;height:100%;background:#1f9d55}
+.ps-rate b{font-weight:600;font-size:13px}
+
+/* 列宽与标题行对齐 */
+.project-status-latest-head{justify-content:flex-start}
+.project-status-table th:first-child{width:34%}
+.project-status-table th:first-child,.project-status-table td:first-child{padding-left:18px}
+.project-status-table th:last-child,.project-status-table td:last-child{padding-right:18px}
+
+/* 弹窗计数标签按状态着色 */
+.ps-tag.pass{background:#e8faef;color:#087f3f}
+.ps-tag.fail{background:#fdecec;color:#c81e1e}
+.ps-tag.block{background:#fff2df;color:#b54708}
+.ps-tag.never{background:#eef0f4;color:#596579}
+
+.ps-block-reason{color:#b54708}
+
+/* ===== 2026-11-30 全站尺寸统一 ===== */
+.project-status-page{padding:24px 32px 32px}
+.project-status-primary{height:38px;min-height:38px}
+.project-status-table td{padding-top:12px;padding-bottom:12px}
+
+/* 指标卡改成可点按钮 */
+.project-status-metrics>button{display:block !important;width:100% !important;text-align:left !important;height:auto !important;min-height:104px !important;border:1px solid #e6ebf3 !important;border-radius:10px !important;padding:16px 18px !important;background:#fff !important;box-shadow:none !important;font-family:inherit !important;cursor:pointer}
+.project-status-metrics>button:hover{border-color:#9dbdf7 !important;background:#fbfdff !important}
+
+/* 刷新改为次要按钮 */
+.project-status-primary{background:#fff !important;border:1px solid #cfd9e8 !important;color:#22314b !important;font-weight:400 !important}
+.project-status-primary:hover{background:#f3f7ff !important;border-color:#93b7f2 !important;color:#1f5fd6 !important}
+
+/* 通过率排序 + 行高对齐 56 */
+.project-status-table th.ps-sortable{cursor:pointer;user-select:none}
+.project-status-table th.ps-sortable:hover{color:#1964f7}
+.ps-caret{color:#2f7cf6;font-size:11px;margin-left:2px}
+.project-status-table td{padding-top:15px;padding-bottom:15px}
+
+.project-status-page .project-status-table td{padding-top:11px !important;padding-bottom:11px !important}

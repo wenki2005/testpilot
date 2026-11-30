@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useMemo, useState } from 'react';
 import type { FixedModule } from '../../../../src/domain/regression/module-catalog-contract';
 import { latestModuleSummary, type LatestModuleResults } from './latest-case-results';
-import CaseEvidenceDialog from '../shared/case-evidence-dialog';
+import CaseEvidenceDialog from '../../shared/case-evidence-dialog';
 type Scope = 'starter' | 'all' | 'custom';
 type Counts = ReturnType<typeof latestModuleSummary>['counts'];
 type CasePack = {

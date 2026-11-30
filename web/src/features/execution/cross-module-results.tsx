@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import CaseEvidenceDialog from '../shared/case-evidence-dialog';
+import CaseEvidenceDialog from '../../shared/case-evidence-dialog';
 
 type ResultRow = {
   jobId: string;

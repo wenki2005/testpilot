@@ -20,5 +20,13 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     emptyOutDir: true,
+    // 依赖单独成 chunk，避免主包超过 500kB 警告。
+    rolldownOptions: {
+      output: {
+        advancedChunks: {
+          groups: [{ name: 'vendor', test: /node_modules/ }],
+        },
+      },
+    },
   },
 });

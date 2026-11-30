@@ -216,3 +216,54 @@
 
 .case-script-editor .text-button.ce-source-active{background:#2f7cf6 !important;border:1px solid #2f7cf6 !important;color:#fff !important}
 .case-script-editor .text-button.ce-source-active:hover{background:#1f5fd6 !important}
+
+/* ===== 2026-11-27：与分析页/执行测试页统一 ===== */
+/* 页面：浅灰底 + 24px 标题，与执行测试一致 */
+.case-script-editor{padding:24px 36px 0;background:#f7f8fb;height:calc(100vh - 64px);min-height:640px}
+.case-script-editor .case-page-heading{margin-bottom:18px}
+.case-script-editor .case-page-heading h1{font-size:24px;font-weight:700}
+.case-script-editor .editor-layout{border:1px solid #e6ebf3;border-radius:10px}
+
+/* 按钮：默认描边（次要动作），主按钮实心蓝 */
+.case-script-editor button{border:1px solid #cfd9e8;border-radius:6px;background:#fff;color:#22314b;font-size:13px;padding:5px 13px;min-height:32px}
+.case-script-editor button:hover:not(:disabled){background:#f3f7ff;border-color:#93b7f2;color:#1f5fd6}
+.case-script-editor button:disabled{background:#f5f7fb;border-color:#e2e8f1;color:#8b94a3}
+.case-script-editor button.ce-primary{background:#2f7cf6;border-color:#2f7cf6;color:#fff;font-weight:600}
+.case-script-editor button.ce-primary:hover:not(:disabled){background:#1154d6;border-color:#1154d6;color:#fff}
+.case-script-editor button.ce-primary:disabled{background:#c8d6ee;border-color:#c8d6ee;color:#fff}
+.case-script-editor button.text-button{border:0;background:transparent;color:#1964f7;padding:2px 0;min-height:0;font-size:13px}
+.case-script-editor button.text-button:hover:not(:disabled){background:transparent;color:#1557c8;text-decoration:underline}
+.case-script-editor button.tree-case{border:0;border-radius:6px;background:transparent;min-height:0;padding:10px 9px 10px 17px}
+.case-script-editor button.tree-case.selected{background:#e8f1ff}
+
+/* 筛选胶囊：与执行测试的跳过胶囊一致 */
+.case-script-editor .directory-review-tabs button{border:1px solid #dfe6f0;border-radius:999px;padding:4px 10px;font-size:12px;background:#fff;color:#33445c;min-height:0}
+.case-script-editor .directory-review-tabs button.selected{border-color:#9dbdf7;background:#eef4ff;color:#1557c8;font-weight:500}
+
+/* 用例编号不再折行 */
+.case-script-editor button.tree-case .no{flex:0 0 auto;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* 名称输入框随内容长高，不再截断 */
+.case-script-editor .case-form .title-input{height:auto;min-height:68px;max-height:180px;field-sizing:content;overflow:auto}
+
+/* 筛选胶囊换行，不再被截断 */
+.case-script-editor .directory-review-tabs{flex-wrap:wrap;overflow:visible;row-gap:6px}
+.case-script-editor .directory-review-tabs button{min-height:26px;line-height:18px}
+
+/* ===== 2026-11-30 全站尺寸统一 ===== */
+.case-script-editor{height:calc(100vh / 1.2 - 62px);padding:24px 32px 0}
+
+/* 拖拽条加宽 + 中栏空态 */
+.case-script-editor .ce-column-divider{position:relative}
+.case-script-editor .ce-column-divider::before{content:"";position:absolute;top:0;bottom:0;left:-6px;right:-6px}
+.case-script-editor .ce-column-divider>span{width:6px;border-radius:3px;background:#c3d1e6}
+.case-script-editor .ce-column-divider:hover>span,.case-script-editor .ce-column-divider:focus-visible>span{background:#1964f7}
+.case-script-editor .case-detail.is-empty{align-items:center;justify-content:center;color:#94a3b8;font-size:13px}
+
+.ce-field-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+
+.ce-field-heading .field-label{margin:0}
+
+.ce-steps-hint{margin:0 0 8px;font-size:12px;color:#7b8aa1}
+
+.ce-field-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:20px 0 9px;min-height:32px}

@@ -1,11 +1,16 @@
+import { toast } from '../../shared/feedback';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import CaseEvidenceDialog from '../shared/case-evidence-dialog';
+import CaseEvidenceDialog from '../../shared/case-evidence-dialog';
 import type { RunReport, RunReportCatalog, RunReportDetail, ReportMetadata, ReportCounts, ReportStatus } from '../../../../src/domain/reports/run-report-contract';
-import type { CoreRun } from '../../../../src/domain/regression/core-chain-definitions';
-import type { ReportFormat } from './report-export';
-type DownloadFormat = ReportFormat | 'archive';
 import { sidebarProjectEvents } from '../../shared/project-selection';
 import './run-reports.css';
+function pageTokens(current: number, total: number): Array<number | string> {
+    const set = new Set<number>([1, total, current - 1, current, current + 1]);
+    const nums = [...set].filter(n => n >= 1 && n <= total).sort((a, b) => a - b);
+    const out: Array<number | string> = [];
+    nums.forEach((n, i) => { if (i > 0 && n - nums[i - 1] > 1) out.push('…'); out.push(n); });
+    return out;
+}
 const root = '/api/system-module-regression', scopes = { all: '全部用例', custom: '自选用例', core: '核心用例' };
 const phases: Record<string, string> = { completed: '已结束', cancelled: '已取消', interrupted: '未完成', running: '运行中', queued: '等待开始', 'awaiting-login': '等待登录' };
 const statuses: Record<ReportStatus, string> = { passed: '通过', failed: '失败', blocked: '阻塞', error: '异常', not_executed: '未执行', outside: '范围外' };
@@ -35,11 +40,7 @@ async function request<T>(path: string, data?: unknown): Promise<T> {
         throw Error(value.error ?? '操作未完成，请重试。');
     return value;
 }
-function Format({ value, onChange, disabled }: {
-    value: DownloadFormat;
-    onChange: (v: DownloadFormat) => void;
-    disabled: boolean;
-}) { return <select aria-label="报告格式" value={value} disabled={disabled} onChange={e => onChange(e.target.value as DownloadFormat)}><option value="xlsx">Excel</option><option value="xmind">XMind</option><option value="archive">离线报告包</option></select>; }
+
 function EditReport({ report, busy, error, onClose, onSave }: {
     report: RunReport;
     busy: boolean;
@@ -59,7 +60,7 @@ export default function RunReports() {
     const initial = useRef(new URLSearchParams(location.search));
     const [catalog, setCatalog] = useState<RunReportCatalog>(), [detail, setDetail] = useState<RunReportDetail>(), [selectedKey, setSelectedKey] = useState(initial.current.get('report') ?? '');
     const [accountFilter, setAccountFilter] = useState('');
-    const [scope, setScope] = useState(''), [result, setResult] = useState(''), [period, setPeriod] = useState(''), [keyword, setKeyword] = useState(''), [importantOnly, setImportantOnly] = useState(false), [page, setPage] = useState(1), [format, setFormat] = useState<DownloadFormat>('xlsx'), [chosen, setChosen] = useState<Set<string>>(new Set()), [expanded, setExpanded] = useState('');
+    const [scope, setScope] = useState(''), [result, setResult] = useState(''), [period, setPeriod] = useState(''), [keyword, setKeyword] = useState(''), [importantOnly, setImportantOnly] = useState(false), [page, setPage] = useState(1), [chosen, setChosen] = useState<Set<string>>(new Set()), [expanded, setExpanded] = useState(''), [timeSort, setTimeSort] = useState<'desc' | 'asc'>('desc');
     const [shot, setShot] = useState<{cases: Array<{id: string; title: string; status: string; moduleName?: string; at?: string | number; detail?: string; evidenceUrl?: string}>; index: number} | null>(null);
     const [loading, setLoading] = useState(true), [detailLoading, setDetailLoading] = useState(false), [busy, setBusy] = useState(false), [error, setError] = useState(''), [notice, setNotice] = useState(''), [edit, setEdit] = useState<RunReport>(), [editError, setEditError] = useState('');
     const serial = useRef(0), detailSerial = useRef(0), mounted = useRef(true), selectedRef = useRef(selectedKey), busyRef = useRef(busy);
@@ -180,7 +181,8 @@ export default function RunReports() {
     const accountOf = (report: RunReport) => runDetails[report.id]?.account ?? '';
     const accounts = useMemo(() => Array.from(new Set(Object.values(runDetails).map(item => item.account).filter(account => account && account !== '—' && account !== '我的账号' && account !== '同事账号'))).sort(), [runDetails]);
     const rows = useMemo(() => catalog?.reports.filter(r => (!scope || r.scope === scope) && (!importantOnly || r.metadata.important) && (!keyword || (r.name + ' ' + r.id + ' ' + r.metadata.note).toLowerCase().includes(keyword.toLowerCase())) && (!period || Date.now() - Date.parse(r.createdAt) <= Number(period) * 86400000) && (!accountFilter || accountOf(r) === accountFilter) && (!result || result === 'failed' && r.counts.failed + r.counts.error > 0 || result === 'blocked' && r.counts.blocked > 0 || result === 'passed' && r.size > 0 && r.counts.passed === r.size || result === 'unfinished' && r.phase !== 'completed')) ?? [], [catalog, scope, importantOnly, keyword, period, result, accountFilter, runDetails]);
-    const pages = Math.max(1, Math.ceil(rows.length / 8)), currentPage = Math.min(page, pages), visible = rows.slice((currentPage - 1) * 8, currentPage * 8), selectable = visible.filter(r => !active(r)), allSelected = selectable.length > 0 && selectable.every(r => chosen.has(r.key));
+    const sortedRows = [...rows].sort((a, b) => (timeSort === 'desc' ? -1 : 1) * (Date.parse(a.createdAt) - Date.parse(b.createdAt)));
+    const pages = Math.max(1, Math.ceil(sortedRows.length / 20)), currentPage = Math.min(page, pages), visible = sortedRows.slice((currentPage - 1) * 20, currentPage * 20), selectable = visible.filter(r => !active(r)), allSelected = selectable.length > 0 && selectable.every(r => chosen.has(r.key));
     const toggleChosen = (key: string, on: boolean) => setChosen(old => {
         const next = new Set(old);
         if (on && next.size >= 10 && !next.has(key)) {
@@ -225,63 +227,7 @@ export default function RunReports() {
             setBusy(false);
         }
     };
-    const download = async (reports: RunReport[]) => {
-        if (busy || !reports.length)
-            return;
-        if (reports.length > 10) {
-            setError('每次最多下载 10 份报告。');
-            return;
-        }
-        if (reports.some(active)) {
-            setError('请等待所选批次结束后下载。');
-            return;
-        }
-        setBusy(true);
-        setError('');
-        try {
-            const helpers = await import('./report-export');
-            const files: Record<string, Uint8Array> = {};
-            let size = 0;
-            for (let i = 0; i < reports.length; i++) {
-                const r = reports[i]!;
-                setNotice(`正在生成报告 ${i + 1} / ${reports.length}`);
-                let file;
-                if (format === 'archive') {
-                    const response = await fetch(root + '/reports/' + r.kind + '/' + r.id + '/archive?systemId=' + encodeURIComponent(r.systemId));
-                    if (!response.ok) { const value = await response.json().catch(() => ({})); throw Error(value.error ?? '归档失败'); }
-                    file = { fileName: 'TestPilot-' + r.id + '.zip', mime: 'application/zip', bytes: new Uint8Array(await response.arrayBuffer()) };
-                }
-                else if (r.kind === 'core') {
-                    const run = await request<CoreRun>('/core-chains/runs/' + r.id);
-                    if (run.systemId !== r.systemId || ['queued', 'running', 'awaiting-login'].includes(run.phase))
-                        throw Error('报告所属项目或执行状态已变化，请刷新。');
-                    file = await helpers.buildCoreRegressionReportFile(run, format);
-                }
-                else
-                    file = await helpers.buildRegressionReportFile(r.id, format);
-                size += file.bytes.byteLength;
-                if (size > 128 * 1024 * 1024)
-                    throw Error('所选报告超过 128MB，请分批下载。');
-                if (reports.length === 1) {
-                    helpers.saveReportFile(file);
-                    setNotice('已下载报告');
-                    return;
-                }
-                files[r.id + '-' + file.fileName] = file.bytes;
-            }
-            const { zipSync } = await import('fflate');
-            const system = catalog?.systems.find(s => s.id === catalog.systemId)?.name ?? 'TestPilot';
-            helpers.saveReportFile({ fileName: (system + '-运行报告-' + new Date().toISOString().slice(0, 10)).replace(/[<>:"/\\|?*\u0000-\u001f]/g, '_') + '.zip', mime: 'application/zip', bytes: zipSync(files, { level: 0 }) });
-            setNotice('已下载报告包');
-        }
-        catch (e) {
-            setError((e as Error).message);
-            setNotice('');
-        }
-        finally {
-            setBusy(false);
-        }
-    };
+
     const refresh = () => {
         void load(catalog?.systemId);
         if (selectedKey && catalog?.systemId)
@@ -293,8 +239,8 @@ export default function RunReports() {
     const r = detail?.report, extraError = detail?.groups.some(g => g.counts.error > 0), extraOutside = detail?.groups.some(g => g.counts.outside > 0);
     return <section className="run-reports" aria-label="运行报告" aria-busy={loading || busy || detailLoading}>
   {error && <div className="rp-error" role="alert"><span>{error}</span><button type="button" disabled={busy || loading} onClick={refresh}>重试</button></div>}
-  {selectedKey ? <>{detailLoading ? <p className="rp-loading">正在读取报告…</p> : r && detail ? <>
-   <header className="rp-heading rp-detail-heading"><h1>本次测试结果</h1><div className="rp-actions"><button type="button" className={'rp-star' + (r.metadata.important ? ' active' : '')} aria-label={r.metadata.important ? '取消重要' : '标记重要'} aria-pressed={r.metadata.important} disabled={busy} onClick={() => void mark(r)}><Icon name="star"/></button><Format value={format} onChange={setFormat} disabled={busy}/><button type="button" disabled={busy || active(r)} onClick={() => void download([r])}>下载报告</button></div></header>
+  {selectedKey ? <>{detailLoading ? <div className="rp-detail-skeleton" aria-hidden="true"><span className="rp-skeleton rp-sk-title"/><div className="rp-sk-tiles"><span className="rp-skeleton"/><span className="rp-skeleton"/><span className="rp-skeleton"/><span className="rp-skeleton"/><span className="rp-skeleton"/></div>{Array.from({ length: 5 }).map((_, index) => <span key={index} className="rp-skeleton rp-sk-row"/>)}</div> : r && detail ? <>
+   <header className="rp-heading rp-detail-heading"><h1>本次测试结果</h1><div className="rp-actions"><button type="button" className={'rp-star' + (r.metadata.important ? ' active' : '')} aria-label={r.metadata.important ? '取消重要' : '标记重要'} aria-pressed={r.metadata.important} disabled={busy} onClick={() => void mark(r)}><Icon name="star"/></button></div></header>
    <div className="rp-sum-block">
     <div className="rp-sum-meta"><span>{date(r.createdAt)}</span><span>{scopes[r.scope]}</span><span>{runDetails[r.id]?.account ?? detail.account ?? '—'}</span><span>{r.size} {r.kind === 'core' ? '步' : '条'}</span><span>{r.id.slice(0, 8)}</span></div>
     <div className="rp-sum-tiles">
@@ -348,10 +294,10 @@ export default function RunReports() {
    <details className="rp-run-info"><summary>批次信息</summary><dl><dt>批次编号</dt><dd>{r.id}</dd><dt>项目</dt><dd>{r.systemName}</dd><dt>环境</dt><dd>{detail.environment}</dd><dt>账号</dt><dd>{detail.account}</dd>{r.parentBatchId && <><dt>来源批次</dt><dd>{r.parentBatchId}</dd></>}<dt>版本</dt><dd>{detail.groups.map(g => g.title + '：' + g.version).join('\n')}</dd><dt>执行记录</dt><dd>{detail.message}</dd><dt>原始批次</dt><dd><a href={(() => { const u = new URL(location.href); u.search = ''; u.searchParams.set('page', 'dify-regression'); u.searchParams.set('system', r.systemId); u.searchParams.set('scope', r.kind === 'core' ? 'chains' : r.scope); u.searchParams.set(r.kind === 'core' ? 'coreRun' : 'batch', r.id); return u.href; })()}>在执行测试中查看</a></dd></dl></details>
    <div className="rp-detail-note"><span>{r.metadata.note || '暂无备注'}</span><button type="button" disabled={busy} onClick={() => beginEdit(r)}>编辑备注</button></div>
   </> : !error ? <p className="rp-loading">没有该报告。</p> : null}</> : <>
-   <header className="rp-heading"><h1>运行报告</h1><div className="rp-actions"><Format value={format} onChange={setFormat} disabled={busy}/><button type="button" className="rp-download" disabled={busy || !chosen.size} onClick={() => void download(catalog?.reports.filter(r => chosen.has(r.key)) ?? [])}>下载选中{chosen.size ? ' ' + chosen.size : ''}</button></div></header>
-   <div className="rp-filters"><select aria-label="执行范围" value={scope} onChange={e => { setScope(e.target.value); setPage(1); }}><option value="">全部范围</option>{Object.entries(scopes).map(([key, label]) => <option key={key} value={key}>{label}</option>)}</select><select aria-label="结果筛选" value={result} onChange={e => { setResult(e.target.value); setPage(1); }}><option value="">全部结果</option><option value="failed">含失败</option><option value="blocked">含阻塞</option><option value="passed">全部通过</option><option value="unfinished">未完成</option></select><select aria-label="运行时间" value={period} onChange={e => { setPeriod(e.target.value); setPage(1); }}><option value="">全部时间</option><option value="1">1 天内</option><option value="3">3 天内</option><option value="7">7 天内</option><option value="30">30 天内</option></select><select aria-label="账号筛选" value={accountFilter} onChange={e => { setAccountFilter(e.target.value); setPage(1); }}><option value="">全部账号</option>{accounts.map(item => <option key={item} value={item}>{item}</option>)}</select><label className="rp-important-filter"><input type="checkbox" checked={importantOnly} onChange={e => { setImportantOnly(e.target.checked); setPage(1); }}/>仅重要</label><button type="button" onClick={() => { setKeyword(''); setScope(''); setResult(''); setPeriod(''); setImportantOnly(false); setAccountFilter(''); setPage(1); }}>重置</button></div>
-   <div className="rp-table-wrap"><table className="rp-table rp-list-table"><colgroup><col style={{ width: '26%' }}/><col style={{ width: '12%' }}/><col style={{ width: '17%' }}/><col style={{ width: '8%' }}/><col style={{ width: '25%' }}/><col style={{ width: '12%' }}/></colgroup><thead><tr><th>名称</th><th>范围</th><th>运行时间</th><th>规模</th><th>本批次结果</th><th>操作</th></tr></thead><tbody>{loading && !catalog ? <tr><td colSpan={6} className="rp-empty">正在读取报告…</td></tr> : !visible.length ? <tr><td colSpan={6} className="rp-empty">没有匹配的报告</td></tr> : visible.map(row => <tr key={row.key}><td><div className="rp-name">{row.name}</div><div className="rp-id"><span title={row.id}>{row.id.slice(0, 8)}</span>{row.phase !== 'completed' && <span className="rp-phase">{phases[row.phase] ?? row.phase}</span>}</div>{row.metadata.note && <div className="rp-note" title={row.metadata.note}>{row.metadata.note}</div>}</td><td>{scopes[row.scope]}</td><td className="rp-date">{date(row.createdAt)}</td><td>{row.size} {row.unit}</td><td><Counts counts={row.counts}/></td><td><button type="button" className="rp-view-btn" disabled={busy} onClick={() => setSelectedKey(row.key)}>查看</button></td></tr>)}</tbody></table></div>
-   <footer className="rp-pagination"><span>共 {rows.length} 条{chosen.size ? ' · 已选 ' + chosen.size + ' 条' : ''}</span><div><button type="button" disabled={busy || currentPage <= 1} onClick={() => setPage(currentPage - 1)}>上一页</button><span>{currentPage} / {pages}</span><button type="button" disabled={busy || currentPage >= pages} onClick={() => setPage(currentPage + 1)}>下一页</button></div></footer>
+   <header className="rp-heading"><h1>运行报告</h1></header>
+   <div className="rp-panel"><div className="rp-filters"><select aria-label="执行范围" value={scope} onChange={e => { setScope(e.target.value); setPage(1); }}><option value="">全部范围</option>{Object.entries(scopes).map(([key, label]) => <option key={key} value={key}>{label}</option>)}</select><select aria-label="结果筛选" value={result} onChange={e => { setResult(e.target.value); setPage(1); }}><option value="">全部结果</option><option value="failed">含失败</option><option value="blocked">含阻塞</option><option value="passed">全部通过</option><option value="unfinished">未完成</option></select><select aria-label="运行时间" value={period} onChange={e => { setPeriod(e.target.value); setPage(1); }}><option value="">全部时间</option><option value="1">1 天内</option><option value="3">3 天内</option><option value="7">7 天内</option><option value="30">30 天内</option></select><select aria-label="账号筛选" value={accountFilter} onChange={e => { setAccountFilter(e.target.value); setPage(1); }}><option value="">全部账号</option>{accounts.map(item => <option key={item} value={item}>{item}</option>)}</select><label className="rp-important-filter"><input type="checkbox" checked={importantOnly} onChange={e => { setImportantOnly(e.target.checked); setPage(1); }}/>仅重要</label><button type="button" disabled={!keyword && !scope && !result && !period && !importantOnly && !accountFilter} onClick={() => { const before = { keyword, scope, result, period, importantOnly, accountFilter, page }; setKeyword(''); setScope(''); setResult(''); setPeriod(''); setImportantOnly(false); setAccountFilter(''); setPage(1); toast('已重置筛选', { action: { label: '撤销', run: () => { setKeyword(before.keyword); setScope(before.scope); setResult(before.result); setPeriod(before.period); setImportantOnly(before.importantOnly); setAccountFilter(before.accountFilter); setPage(before.page); } } }); }}>重置</button></div>
+   <div className="rp-table-wrap"><table className="rp-table rp-list-table"><colgroup><col style={{ width: '26%' }}/><col style={{ width: '12%' }}/><col style={{ width: '17%' }}/><col style={{ width: '8%' }}/><col style={{ width: '25%' }}/><col style={{ width: '12%' }}/></colgroup><thead><tr><th>名称</th><th>范围</th><th className="rp-sortable" title="按运行时间排序" aria-sort={timeSort === 'desc' ? 'descending' : 'ascending'} onClick={() => setTimeSort(value => value === 'desc' ? 'asc' : 'desc')}>运行时间 <span className="rp-sort-caret">{timeSort === 'desc' ? '↓' : '↑'}</span></th><th>规模</th><th>本批次结果</th><th>操作</th></tr></thead><tbody>{loading && !catalog ? <>{Array.from({ length: 8 }).map((_, index) => <tr key={index} className="rp-skeleton-row"><td colSpan={6}><span className="rp-skeleton"/></td></tr>)}</> : !visible.length ? <tr><td colSpan={6} className="rp-empty">没有匹配的报告</td></tr> : visible.map(row => <tr key={row.key} tabIndex={0} onClick={() => setSelectedKey(row.key)} onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); setSelectedKey(row.key); } }}><td><div className="rp-name">{row.name}</div><div className="rp-id"><span title={row.id}>{row.id.slice(0, 8)}</span>{row.phase !== 'completed' && <span className="rp-phase">{phases[row.phase] ?? row.phase}</span>}</div>{row.metadata.note && <div className="rp-note" title={row.metadata.note}>{row.metadata.note}</div>}</td><td>{scopes[row.scope]}</td><td className="rp-date">{date(row.createdAt)}</td><td>{row.size} {row.unit}</td><td><Counts counts={row.counts}/></td><td><button type="button" className="rp-view-btn" disabled={busy} onClick={() => setSelectedKey(row.key)}>查看</button></td></tr>)}</tbody></table></div>
+   <footer className="rp-pagination"><span>共 {rows.length} 条{chosen.size ? ' · 已选 ' + chosen.size + ' 条' : ''}</span><div><button type="button" disabled={busy || currentPage <= 1} onClick={() => setPage(currentPage - 1)}>上一页</button>{pageTokens(currentPage, pages).map((token, index) => token === '…' ? <span key={'e' + index} className="rp-page-gap">…</span> : <button key={token} type="button" className={token === currentPage ? 'rp-page-on' : ''} onClick={() => setPage(token as number)}>{token}</button>)}<button type="button" disabled={busy || currentPage >= pages} onClick={() => setPage(currentPage + 1)}>下一页</button></div></footer></div>
   </>}
   {shot && <CaseEvidenceDialog cases={shot.cases} index={shot.index} onChange={index => setShot({ ...shot, index })} onClose={() => setShot(null)} />}
   {edit && <EditReport report={edit} busy={busy} error={editError} onClose={() => setEdit(undefined)} onSave={saveEdit}/>}

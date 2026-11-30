@@ -27,7 +27,7 @@
 | [evidence/page-evidence.ts](evidence/page-evidence.ts) | page evidence | `CurrentPageEvidence`、`captureCurrentPageEvidence`、`DocumentPageEvidenceProject` |
 | [evidence/sensitive-data.ts](evidence/sensitive-data.ts) | sensitive data | `normalizedWords`、`isSensitiveExportField`、`containsCredentialLikeValue` |
 | [execution/baseline-comparison.ts](execution/baseline-comparison.ts) | baseline comparison |  |
-| [execution/browser-lane.ts](execution/browser-lane.ts) | browser lane | `DocumentBrowserLaneHelpers`、`createDocumentBrowserLaneAdapter` |
+| [execution/browser-lane.ts](execution/browser-lane.ts) | browser lane | `DocumentBrowserLaneHelpers`、`takeFailureScreenshot`、`createDocumentBrowserLaneAdapter` |
 | [execution/legacy-type-exports.ts](execution/legacy-type-exports.ts) | legacy type exports |  |
 | [execution/result-classification.ts](execution/result-classification.ts) | result classification |  |
 | [execution/run-executor.ts](execution/run-executor.ts) | run executor | `unsupportedWeChatClientGateMessage`、`documentRunNotifications`、`projectRepository` |

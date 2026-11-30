@@ -1,7 +1,8 @@
+import { FeedbackHost } from '../shared/feedback';
 import RegressionWorkbenchPage from '../features/regression-library/regression-library-page';
 import SourceTestsPage from '../features/source-tests/source-tests-page';
 import { ProjectScriptOriginLabel, SourceProvenanceReview } from '../shared/script-origin-label';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState , lazy, Suspense } from 'react';
 import type { DemoAssertion, DemoCheck, DemoConfig, DemoMode, DemoRun } from '../../../src/domain/testing/local-test-contracts';
 import DocumentTestsPage from '../features/document-tests/document-tests-page';
 import ApiTestsPage from '../features/api-tests/api-tests-page';
@@ -12,9 +13,9 @@ import SettingsPage from '../features/settings/settings-page';
 import CaseGeneratorPage, { type GenerationResult } from '../features/case-generation/case-generator-page';
 import { resolveWorkbenchPage, type WorkbenchPage as Page } from './routes';
 import { useSidebarProjects } from '../shared/project-selection';
-import CaseScriptEditor from '../features/case-scripts/case-script-editor';
-import RunReports from '../features/run-reports/run-reports';
-import ProjectStatusPage from '../features/project-status/project-status-page';
+const CaseScriptEditor = lazy(() => import('../features/case-scripts/case-script-editor'));
+const RunReports = lazy(() => import('../features/run-reports/run-reports'));
+const ProjectStatusPage = lazy(() => import('../features/project-status/project-status-page'));
 type Notice = {
     kind: 'error' | 'success' | 'info';
     text: string;
@@ -503,7 +504,7 @@ export default function App() {
         setRequireConfirmation(false);
         setNotice(null);
     };
-    return <div className={`app-shell agent-shell approved-sidebar-shell ${executionPage ? 'sm-shell' : ''}`}>
+    return <div className={`app-shell agent-shell approved-sidebar-shell ${executionPage ? 'sm-shell' : ''}`}><FeedbackHost/>
     <aside className="sidebar">
       <div className="brand"><div className="brand-mark"><Icon name="pulse" size={20}/></div><div><strong style={{ whiteSpace: 'nowrap', fontSize: 16 }}>部门申样测试</strong></div></div>
       <nav aria-label="主导航" className="main-nav">
@@ -525,7 +526,7 @@ export default function App() {
       <header className="topbar"><div className="breadcrumbs"><span>部门申样测试</span><Icon name="chevron" size={14}/>{page === 'run-reports' && reportDetail ? <><button type="button" className="crumb-link" style={{ background: 'none', border: 0, padding: 0, height: 'auto', color: 'inherit', font: 'inherit', cursor: 'pointer' }} onClick={() => { const next = new URL(location.href); next.searchParams.delete('report'); history.pushState(null, '', next); window.dispatchEvent(new Event('testpilot:reports')); }}>运行报告</button><Icon name="chevron" size={14}/><strong>本次测试结果</strong></> : <strong>{page !== 'workbench' ? pageTitle(page) : isDifyWorkspace ? '项目状态' : workspaceReady ? '新建测试' : '正在读取…'}</strong>}</div><div className="topbar-meta">{page === 'workbench' && workspaceReady && !isDifyWorkspace && (activeDocumentProjectId || activeApiSuiteId) && <button className="new-session-button" onClick={startNewTest}><Icon name="plus" size={15}/>新建测试</button>}</div></header>
       {notice && <div className={`notice notice-${notice.kind}`} role="status"><span>{notice.text}</span><button aria-label="关闭提示" onClick={() => setNotice(null)}>×</button></div>}
       {page === 'workbench' && !workspaceReady && <div className="workspace-loading" role="status"><span className="workspace-loading-bar"/><p>正在读取项目…</p></div>}
-      {page === 'workbench' && workspaceReady && isDifyWorkspace && <ProjectStatusPage systemId={sidebarProjects?.systemId} onNavigate={navigate}/>}
+      <Suspense fallback={<div className="page-loading">正在加载…</div>}>{page === 'workbench' && workspaceReady && isDifyWorkspace && <ProjectStatusPage systemId={sidebarProjects?.systemId} onNavigate={navigate}/>}</Suspense>
       {page === 'workbench' && workspaceReady && !isDifyWorkspace && <div className={`agent-home ${activeDocumentProjectId || activeApiSuiteId ? 'agent-home-active' : ''}`}>
         {!activeDocumentProjectId && !activeApiSuiteId ? <section className="agent-conversation">
           <div className="agent-welcome"><h1>开始一次新的测试</h1><p>提供测试目标与需求资料，让 Agent 整理范围、准备测试并保留证据。</p></div>
@@ -565,8 +566,8 @@ export default function App() {
       {page === 'history' && <HistoryPage runs={runs} selectedId={selectedId} select={(run) => { setSelectedId(run.id); setPage('run-detail'); }}/>}
       {page === 'run-detail' && selectedRun && <div className="run-detail-page"><div className="run-detail-heading"><button className="text-button" onClick={() => navigate('history')}><Icon name="chevron" size={15}/>运行记录</button><div><h1>运行详情</h1><p>{dateText(selectedRun.startedAt)} · {statusNames[selectedRun.status]}</p></div><div className="report-actions"><button className="text-button" onClick={() => downloadReport('md')}><Icon name="download" size={15}/>报告</button><button className="text-button" onClick={() => downloadReport('json')}><Icon name="download" size={15}/>JSON</button>{['queued', 'running'].includes(selectedRun.status) && <button className="button-secondary" onClick={() => cancelRun(selectedRun)}><Icon name="stop" size={15}/>停止</button>}</div></div><div className="run-detail-grid"><div><RunResults run={selectedRun} onSave={saveRegression} savedIds={savedAssertionIds}/></div><aside className="event-column"><div className="event-header"><div><h2>执行事件</h2><p>{selectedRun.events.length} 条记录</p></div><span className={`run-state state-${selectedRun.status}`}><span />{statusNames[selectedRun.status]}</span></div><EventStream run={selectedRun}/></aside></div></div>}
       {page === 'regressions' && <RegressionPage checks={checks} busy={busy} rerun={rerunRegressions}/>}
-      {page === 'case-scripts' && <CaseScriptEditor />}
-      {page === 'run-reports' && <RunReports />}
+      <Suspense fallback={<div className="page-loading">正在加载…</div>}>{page === 'case-scripts' && <CaseScriptEditor />}</Suspense>
+      <Suspense fallback={<div className="page-loading">正在加载…</div>}>{page === 'run-reports' && <RunReports />}</Suspense>
       {page === 'architecture' && <ArchitecturePage config={config}/>}
       {page === 'project-tests' && <ProjectProfilesPage profiles={profiles} scripts={projectScripts} runs={projectRuns} busy={projectBusy} modelAvailable={config?.modelAvailable ?? false} requirements={scriptRequirements} setRequirement={(id, value) => setScriptRequirements((current) => ({ ...current, [id]: value }))} createCandidate={createScriptCandidate} generateCandidate={generateScriptCandidate} review={reviewProjectScript} runApproved={runApprovedScript} cancel={cancelProjectRun}/>}
       {page === 'document-tests' && <DocumentTestsPage modelAvailable={config?.modelAvailable ?? false} computerUseAvailable={config?.computerUseAvailable ?? false} computerUseReason={config?.computerUseReason ?? 'Computer Use 配置状态不可用。'} computerUseModel={config?.computerUseModel ?? ''} initialProjectId={activeDocumentProjectId || requestedDocumentProjectId || undefined} initialRunId={requestedDocumentRunId || undefined}/>}

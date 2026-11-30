@@ -126,6 +126,35 @@
       ]
     },
     {
+      "file": "scripts/git/push-and-notify.mjs",
+      "category": "开发维护工具",
+      "purpose": "push and notify",
+      "lines": 127,
+      "previousPaths": [],
+      "symbols": [
+        {
+          "name": "webhook",
+          "line": 25,
+          "kind": "FunctionDeclaration"
+        },
+        {
+          "name": "remoteHead",
+          "line": 32,
+          "kind": "FunctionDeclaration"
+        },
+        {
+          "name": "markdown",
+          "line": 42,
+          "kind": "FunctionDeclaration"
+        },
+        {
+          "name": "send",
+          "line": 71,
+          "kind": "FunctionDeclaration"
+        }
+      ]
+    },
+    {
       "file": "scripts/lib/data-directory.mjs",
       "category": "开发维护工具",
       "purpose": "data directory",
@@ -375,6 +404,14 @@
       "symbols": []
     },
     {
+      "file": "scripts/resources/check-project-resources.mjs",
+      "category": "开发维护工具",
+      "purpose": "check project resources",
+      "lines": 122,
+      "previousPaths": [],
+      "symbols": []
+    },
+    {
       "file": "scripts/resources/check-regression-scripts.mjs",
       "category": "开发维护工具",
       "purpose": "check regression scripts",
@@ -404,6 +441,14 @@
           "kind": "FunctionDeclaration"
         }
       ]
+    },
+    {
+      "file": "scripts/resources/export-case-context.mjs",
+      "category": "开发维护工具",
+      "purpose": "export case context",
+      "lines": 22,
+      "previousPaths": [],
+      "symbols": []
     },
     {
       "file": "scripts/resources/export-project-resources.mjs",
@@ -473,6 +518,14 @@
       "symbols": []
     },
     {
+      "file": "scripts/resources/prepare-test-data.mjs",
+      "category": "开发维护工具",
+      "purpose": "prepare test data",
+      "lines": 78,
+      "previousPaths": [],
+      "symbols": []
+    },
+    {
       "file": "scripts/resources/sync-project-resources.mjs",
       "category": "开发维护工具",
       "purpose": "资源文件预览和版本冲突校验后同步",
@@ -490,7 +543,7 @@
       "file": "scripts/serve-integrated-entry.mjs",
       "category": "开发维护工具",
       "purpose": "4325 入口路由转发与工作区隔离",
-      "lines": 77,
+      "lines": 89,
       "previousPaths": [],
       "symbols": []
     },
@@ -498,7 +551,7 @@
       "file": "scripts/start-integrated-workspaces.mjs",
       "category": "开发维护工具",
       "purpose": "已有工作区的启动与进程复用",
-      "lines": 94,
+      "lines": 99,
       "previousPaths": [],
       "symbols": []
     },
@@ -539,6 +592,14 @@
           "kind": "FunctionDeclaration"
         }
       ]
+    },
+    {
+      "file": "scripts/verify/validate-case-json.mjs",
+      "category": "开发维护工具",
+      "purpose": "validate case json",
+      "lines": 89,
+      "previousPaths": [],
+      "symbols": []
     },
     {
       "file": "scripts/verify/verify-workspace-migration.mjs",
@@ -1309,7 +1370,7 @@
       "file": "src/adapters/browser/browser-runtime.ts",
       "category": "浏览器执行",
       "purpose": "browser runtime",
-      "lines": 616,
+      "lines": 656,
       "previousPaths": [
         "src/adapters/browser-runtime.ts"
       ],
@@ -1376,97 +1437,107 @@
         },
         {
           "name": "launchPersistentTestPage",
-          "line": 239,
+          "line": 245,
+          "kind": "FunctionDeclaration"
+        },
+        {
+          "name": "projectIdForProfile",
+          "line": 282,
+          "kind": "FunctionDeclaration"
+        },
+        {
+          "name": "reuseTargetTab",
+          "line": 285,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "promotePersistentTestPage",
-          "line": 270,
+          "line": 310,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "disconnectPersistentTestPage",
-          "line": 300,
+          "line": 340,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "getExistingPersistentTestPage",
-          "line": 316,
+          "line": 356,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "projectSessionFile",
-          "line": 353,
+          "line": 393,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "SavedProjectSession",
-          "line": 357,
+          "line": 397,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "readSavedSession",
-          "line": 364,
+          "line": 404,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "saveProjectSession",
-          "line": 379,
+          "line": 419,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "availableLoopbackPort",
-          "line": 385,
+          "line": 425,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "edgeExecutable",
-          "line": 395,
+          "line": 435,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "launchManagedEdge",
-          "line": 410,
+          "line": 450,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "connectManagedEdge",
-          "line": 455,
-          "kind": "FunctionDeclaration"
-        },
-        {
-          "name": "readSavedTargetId",
-          "line": 478,
-          "kind": "FunctionDeclaration"
-        },
-        {
-          "name": "saveTargetId",
-          "line": 481,
-          "kind": "FunctionDeclaration"
-        },
-        {
-          "name": "pageTargetId",
           "line": 495,
           "kind": "FunctionDeclaration"
         },
         {
-          "name": "findPageByTargetId",
-          "line": 512,
+          "name": "readSavedTargetId",
+          "line": 518,
           "kind": "FunctionDeclaration"
         },
         {
-          "name": "closePersistentTestPages",
+          "name": "saveTargetId",
           "line": 521,
           "kind": "FunctionDeclaration"
         },
         {
+          "name": "pageTargetId",
+          "line": 535,
+          "kind": "FunctionDeclaration"
+        },
+        {
+          "name": "findPageByTargetId",
+          "line": 552,
+          "kind": "FunctionDeclaration"
+        },
+        {
+          "name": "closePersistentTestPages",
+          "line": 561,
+          "kind": "FunctionDeclaration"
+        },
+        {
           "name": "testBrowserCdpConnection",
-          "line": 543,
+          "line": 583,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "getBrowserRuntimeStatus",
-          "line": 559,
+          "line": 599,
           "kind": "FunctionDeclaration"
         }
       ]
@@ -1608,7 +1679,7 @@
       "file": "src/adapters/browser/document-form-controls.ts",
       "category": "浏览器执行",
       "purpose": "document form controls",
-      "lines": 162,
+      "lines": 173,
       "previousPaths": [],
       "symbols": [
         {
@@ -1781,7 +1852,7 @@
       "file": "src/adapters/browser/login-handoff.ts",
       "category": "浏览器执行",
       "purpose": "login handoff",
-      "lines": 331,
+      "lines": 348,
       "previousPaths": [
         "src/adapters/login-handoff.ts"
       ],
@@ -1823,37 +1894,37 @@
         },
         {
           "name": "requestLoginContinue",
-          "line": 231,
+          "line": 243,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "clearLoginHandoff",
-          "line": 241,
+          "line": 253,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "isLoginPage",
-          "line": 242,
+          "line": 254,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "browserRequestPolicySource",
-          "line": 277,
+          "line": 289,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "allowBrowserRequest",
-          "line": 278,
+          "line": 290,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "bringBrowserToFront",
-          "line": 296,
+          "line": 313,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "isAuthenticationRoute",
-          "line": 320,
+          "line": 337,
           "kind": "FunctionDeclaration"
         }
       ]
@@ -3029,7 +3100,7 @@
       "file": "src/adapters/documents/execution/browser-lane.ts",
       "category": "网页测试",
       "purpose": "browser lane",
-      "lines": 669,
+      "lines": 857,
       "previousPaths": [
         "src/adapters/document-browser-lane.ts"
       ],
@@ -3040,8 +3111,13 @@
           "kind": "InterfaceDeclaration"
         },
         {
+          "name": "takeFailureScreenshot",
+          "line": 25,
+          "kind": "FunctionDeclaration"
+        },
+        {
           "name": "createDocumentBrowserLaneAdapter",
-          "line": 24,
+          "line": 31,
           "kind": "FunctionDeclaration"
         }
       ]
@@ -3479,7 +3555,7 @@
       "file": "src/adapters/documents/resources/package-builder.ts",
       "category": "网页测试",
       "purpose": "package builder",
-      "lines": 91,
+      "lines": 103,
       "previousPaths": [
         "src/adapters/document-package-builder.ts"
       ],
@@ -3843,29 +3919,29 @@
       "file": "src/adapters/regression/authoring/case-readiness.ts",
       "category": "申样回归执行",
       "purpose": "case readiness",
-      "lines": 120,
+      "lines": 124,
       "previousPaths": [
         "src/adapters/dify-case-readiness.ts"
       ],
       "symbols": [
         {
           "name": "DifyReviewKind",
-          "line": 15,
-          "kind": "TypeAliasDeclaration"
-        },
-        {
-          "name": "DifyBlockerCode",
           "line": 16,
           "kind": "TypeAliasDeclaration"
         },
         {
-          "name": "difyBlocker",
+          "name": "DifyBlockerCode",
           "line": 17,
+          "kind": "TypeAliasDeclaration"
+        },
+        {
+          "name": "difyBlocker",
+          "line": 18,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "reviewedDifyReadOnlyPlan",
-          "line": 64,
+          "line": 65,
           "kind": "FunctionDeclaration"
         }
       ]
@@ -3895,59 +3971,69 @@
       "file": "src/adapters/regression/browser/module-browser.ts",
       "category": "申样回归执行",
       "purpose": "模块执行与浏览器、数据库、授权写入的装配",
-      "lines": 322,
+      "lines": 317,
       "previousPaths": [
         "src/adapters/dify-web-browser.ts"
       ],
       "symbols": [
         {
           "name": "evidenceLoginPage",
-          "line": 30,
+          "line": 32,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "captureMissingDifyFailureEvidence",
-          "line": 35,
+          "line": 37,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "captureDifyBlockedEvidence",
-          "line": 96,
+          "line": 98,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "verifyDifyRequiredButtonAppearance",
-          "line": 156,
+          "line": 157,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "webModuleDependencies",
-          "line": 179,
+          "line": 180,
           "kind": "FunctionDeclaration"
         },
         {
+          "name": "savedSessionStatus",
+          "line": 188,
+          "kind": "method"
+        },
+        {
+          "name": "loginIdentity",
+          "line": 210,
+          "kind": "method"
+        },
+        {
           "name": "inspect",
-          "line": 187,
+          "line": 210,
           "kind": "method"
         },
         {
           "name": "author",
-          "line": 240,
+          "line": 274,
           "kind": "method"
         },
         {
           "name": "execute",
-          "line": 246,
+          "line": 280,
           "kind": "method"
         },
         {
           "name": "cancel",
-          "line": 314,
+          "line": 309,
           "kind": "method"
         },
         {
           "name": "continueLogin",
-          "line": 319,
+          "line": 314,
           "kind": "method"
         }
       ]
@@ -3956,280 +4042,394 @@
       "file": "src/adapters/regression/catalog/module-regression-service.ts",
       "category": "申样回归执行",
       "purpose": "系统、模块、用例编辑、前置校验和批次调度",
-      "lines": 957,
+      "lines": 1159,
       "previousPaths": [
         "src/adapters/system-module-regression.ts"
       ],
       "symbols": [
         {
           "name": "SystemModuleRegression",
-          "line": 25,
+          "line": 27,
           "kind": "ClassDeclaration"
         },
         {
           "name": "SystemModuleRegression.list",
-          "line": 63,
+          "line": 69,
           "kind": "method"
         },
         {
           "name": "SystemModuleRegression.save",
-          "line": 64,
+          "line": 70,
           "kind": "method"
         },
         {
           "name": "SystemModuleRegression.get",
-          "line": 72,
+          "line": 78,
           "kind": "method"
         },
         {
           "name": "SystemModuleRegression.getSystem",
-          "line": 79,
-          "kind": "method"
-        },
-        {
-          "name": "SystemModuleRegression.getModule",
-          "line": 80,
-          "kind": "method"
-        },
-        {
-          "name": "SystemModuleRegression.connectionSettings",
-          "line": 81,
-          "kind": "method"
-        },
-        {
-          "name": "SystemModuleRegression.occupied",
-          "line": 84,
-          "kind": "method"
-        },
-        {
-          "name": "SystemModuleRegression.saveSystem",
           "line": 85,
           "kind": "method"
         },
         {
+          "name": "SystemModuleRegression.rememberAccount",
+          "line": 86,
+          "kind": "method"
+        },
+        {
+          "name": "SystemModuleRegression.restoreAccount",
+          "line": 91,
+          "kind": "method"
+        },
+        {
+          "name": "SystemModuleRegression.getModule",
+          "line": 109,
+          "kind": "method"
+        },
+        {
+          "name": "SystemModuleRegression.connectionSettings",
+          "line": 110,
+          "kind": "method"
+        },
+        {
+          "name": "SystemModuleRegression.occupied",
+          "line": 113,
+          "kind": "method"
+        },
+        {
+          "name": "SystemModuleRegression.saveSystem",
+          "line": 114,
+          "kind": "method"
+        },
+        {
+          "name": "SystemModuleRegression.accountName",
+          "line": 145,
+          "kind": "method"
+        },
+        {
           "name": "SystemModuleRegression.accountProfile",
-          "line": 116,
+          "line": 145,
+          "kind": "method"
+        },
+        {
+          "name": "SystemModuleRegression.accountLabel",
+          "line": 147,
           "kind": "method"
         },
         {
           "name": "SystemModuleRegression.addAccount",
-          "line": 117,
+          "line": 148,
           "kind": "method"
         },
         {
           "name": "SystemModuleRegression.selectAccount",
-          "line": 131,
+          "line": 162,
+          "kind": "method"
+        },
+        {
+          "name": "SystemModuleRegression.renameAccount",
+          "line": 176,
+          "kind": "method"
+        },
+        {
+          "name": "SystemModuleRegression.labelAccount",
+          "line": 176,
           "kind": "method"
         },
         {
           "name": "SystemModuleRegression.hasProfile",
-          "line": 143,
+          "line": 218,
           "kind": "method"
         },
         {
           "name": "SystemModuleRegression.saveSelection",
-          "line": 144,
+          "line": 219,
           "kind": "method"
         },
         {
           "name": "SystemModuleRegression.importModule",
-          "line": 158,
+          "line": 233,
           "kind": "method"
         },
         {
           "name": "SystemModuleRegression.attachLegacy",
-          "line": 170,
+          "line": 245,
           "kind": "method"
         },
         {
           "name": "SystemModuleRegression.attach",
-          "line": 177,
+          "line": 252,
           "kind": "method"
         },
         {
           "name": "SystemModuleRegression.archiveModule",
-          "line": 196,
+          "line": 271,
           "kind": "method"
         },
         {
           "name": "SystemModuleRegression.saveCore",
-          "line": 209,
+          "line": 284,
           "kind": "method"
         },
         {
           "name": "SystemModuleRegression.markdown",
-          "line": 231,
-          "kind": "method"
-        },
-        {
-          "name": "SystemModuleRegression.cases",
-          "line": 232,
-          "kind": "method"
-        },
-        {
-          "name": "SystemModuleRegression.editorCatalog",
-          "line": 239,
-          "kind": "method"
-        },
-        {
-          "name": "SystemModuleRegression.editorRevision",
-          "line": 249,
-          "kind": "method"
-        },
-        {
-          "name": "SystemModuleRegression.editorCases",
-          "line": 253,
-          "kind": "method"
-        },
-        {
-          "name": "SystemModuleRegression.editorHistory",
-          "line": 280,
-          "kind": "method"
-        },
-        {
-          "name": "SystemModuleRegression.initializeResources",
-          "line": 282,
-          "kind": "method"
-        },
-        {
-          "name": "SystemModuleRegression.exportResources",
           "line": 306,
           "kind": "method"
         },
         {
+          "name": "SystemModuleRegression.cases",
+          "line": 307,
+          "kind": "method"
+        },
+        {
+          "name": "SystemModuleRegression.editorCatalog",
+          "line": 314,
+          "kind": "method"
+        },
+        {
+          "name": "SystemModuleRegression.editorRevision",
+          "line": 323,
+          "kind": "method"
+        },
+        {
+          "name": "SystemModuleRegression.editorCases",
+          "line": 327,
+          "kind": "method"
+        },
+        {
+          "name": "SystemModuleRegression.editorHistory",
+          "line": 354,
+          "kind": "method"
+        },
+        {
+          "name": "SystemModuleRegression.initializeResources",
+          "line": 356,
+          "kind": "method"
+        },
+        {
+          "name": "SystemModuleRegression.exportResources",
+          "line": 380,
+          "kind": "method"
+        },
+        {
           "name": "SystemModuleRegression.previewResources",
-          "line": 321,
+          "line": 397,
           "kind": "method"
         },
         {
           "name": "SystemModuleRegression.applyResources",
-          "line": 336,
+          "line": 412,
           "kind": "method"
         },
         {
           "name": "SystemModuleRegression.editorScript",
-          "line": 378,
+          "line": 454,
           "kind": "method"
         },
         {
           "name": "SystemModuleRegression.savePrerequisitePlan",
-          "line": 384,
+          "line": 460,
           "kind": "method"
         },
         {
           "name": "SystemModuleRegression.saveEditorCase",
-          "line": 447,
+          "line": 523,
           "kind": "method"
         },
         {
           "name": "SystemModuleRegression.assertEditorPrerequisites",
-          "line": 496,
+          "line": 572,
           "kind": "method"
         },
         {
           "name": "SystemModuleRegression.state",
-          "line": 512,
+          "line": 588,
           "kind": "method"
         },
         {
           "name": "SystemModuleRegression.getBatch",
-          "line": 518,
+          "line": 605,
           "kind": "method"
         },
         {
           "name": "SystemModuleRegression.view",
-          "line": 519,
+          "line": 606,
           "kind": "method"
         },
         {
           "name": "SystemModuleRegression.start",
-          "line": 541,
+          "line": 633,
           "kind": "method"
         },
         {
           "name": "SystemModuleRegression.retest",
-          "line": 583,
+          "line": 687,
           "kind": "method"
         },
         {
           "name": "SystemModuleRegression.replay",
-          "line": 621,
+          "line": 725,
           "kind": "method"
         },
         {
           "name": "SystemModuleRegression.confirmCase",
-          "line": 629,
+          "line": 733,
           "kind": "method"
         },
         {
           "name": "SystemModuleRegression.create",
-          "line": 649,
+          "line": 753,
           "kind": "method"
         },
         {
           "name": "SystemModuleRegression.run",
-          "line": 673,
+          "line": 777,
+          "kind": "method"
+        },
+        {
+          "name": "SystemModuleRegression.executionOrder",
+          "line": 849,
+          "kind": "method"
+        },
+        {
+          "name": "SystemModuleRegression.nonDependentCaseIds",
+          "line": 867,
+          "kind": "method"
+        },
+        {
+          "name": "SystemModuleRegression.runEntry",
+          "line": 877,
+          "kind": "method"
+        },
+        {
+          "name": "SystemModuleRegression.submittedApplicationNo",
+          "line": 895,
+          "kind": "method"
+        },
+        {
+          "name": "SystemModuleRegression.waitCrossModuleApproval",
+          "line": 911,
           "kind": "method"
         },
         {
           "name": "SystemModuleRegression.cancel",
-          "line": 715,
+          "line": 918,
           "kind": "method"
         },
         {
           "name": "SystemModuleRegression.continueBatch",
-          "line": 730,
+          "line": 933,
           "kind": "method"
         },
         {
           "name": "SystemModuleRegression.connect",
-          "line": 738,
+          "line": 941,
           "kind": "method"
         },
         {
           "name": "SystemModuleRegression.continueConnection",
-          "line": 772,
+          "line": 977,
           "kind": "method"
         },
         {
           "name": "SystemModuleRegression.cancelConnection",
-          "line": 779,
+          "line": 984,
           "kind": "method"
         },
         {
           "name": "SystemModuleRegression.retryReports",
-          "line": 780,
+          "line": 985,
           "kind": "method"
         },
         {
           "name": "SystemModuleRegression.notify",
-          "line": 825,
+          "line": 1030,
           "kind": "method"
         },
         {
           "name": "SystemModuleRegression.retryNotification",
-          "line": 846,
+          "line": 1048,
           "kind": "method"
         },
         {
           "name": "SystemModuleRegression.scripts",
-          "line": 866,
+          "line": 1068,
           "kind": "method"
         },
         {
           "name": "SystemModuleRegression.selectionScripts",
-          "line": 872,
+          "line": 1074,
           "kind": "method"
         },
         {
           "name": "SystemModuleRegression.report",
-          "line": 937,
+          "line": 1139,
           "kind": "method"
         },
         {
           "name": "SystemModuleRegression.close",
-          "line": 938,
+          "line": 1140,
           "kind": "method"
+        }
+      ]
+    },
+    {
+      "file": "src/adapters/regression/chains/core-chain-approval.ts",
+      "category": "申样回归执行",
+      "purpose": "core chain approval",
+      "lines": 125,
+      "previousPaths": [],
+      "symbols": [
+        {
+          "name": "ApprovalState",
+          "line": 11,
+          "kind": "TypeAliasDeclaration"
+        },
+        {
+          "name": "ApprovalObservation",
+          "line": 12,
+          "kind": "TypeAliasDeclaration"
+        },
+        {
+          "name": "approvalPollMs",
+          "line": 17,
+          "kind": "exported value"
+        },
+        {
+          "name": "approvalPollAttempts",
+          "line": 18,
+          "kind": "exported value"
+        },
+        {
+          "name": "onAbort",
+          "line": 23,
+          "kind": "FunctionDeclaration"
+        },
+        {
+          "name": "classifyExamineStatus",
+          "line": 27,
+          "kind": "FunctionDeclaration"
+        },
+        {
+          "name": "Progress",
+          "line": 39,
+          "kind": "TypeAliasDeclaration"
+        },
+        {
+          "name": "observeByProgress",
+          "line": 59,
+          "kind": "FunctionDeclaration"
+        },
+        {
+          "name": "acquireLease",
+          "line": 71,
+          "kind": "FunctionDeclaration"
+        },
+        {
+          "name": "waitForApproval",
+          "line": 82,
+          "kind": "FunctionDeclaration"
         }
       ]
     },
@@ -4237,34 +4437,34 @@
       "file": "src/adapters/regression/chains/core-chain-browser.ts",
       "category": "申样回归执行",
       "purpose": "审批、库存、锁单、订单、物流链路浏览器核验",
-      "lines": 350,
+      "lines": 496,
       "previousPaths": [
         "src/adapters/department-core-chain-browser.ts"
       ],
       "symbols": [
         {
           "name": "Row",
-          "line": 15,
+          "line": 18,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "Fixture",
-          "line": 16,
+          "line": 19,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "CorePatch",
-          "line": 21,
+          "line": 24,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "CoreChainExecutor",
-          "line": 22,
+          "line": 25,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "departmentCoreChainBrowser",
-          "line": 23,
+          "line": 29,
           "kind": "FunctionDeclaration"
         }
       ]
@@ -4273,75 +4473,209 @@
       "file": "src/adapters/regression/chains/core-chain-store.ts",
       "category": "申样回归执行",
       "purpose": "核心链路任务调度、恢复、结果与截图存储",
-      "lines": 155,
+      "lines": 162,
       "previousPaths": [
         "src/adapters/department-core-chain-store.ts"
       ],
       "symbols": [
         {
           "name": "DepartmentCoreChainStore",
-          "line": 15,
+          "line": 19,
           "kind": "ClassDeclaration"
         },
         {
           "name": "DepartmentCoreChainStore.list",
-          "line": 31,
+          "line": 35,
           "kind": "method"
         },
         {
           "name": "DepartmentCoreChainStore.save",
-          "line": 32,
+          "line": 36,
           "kind": "method"
         },
         {
           "name": "DepartmentCoreChainStore.get",
-          "line": 33,
+          "line": 37,
           "kind": "method"
         },
         {
           "name": "DepartmentCoreChainStore.activeForSystem",
-          "line": 40,
+          "line": 44,
           "kind": "method"
         },
         {
           "name": "DepartmentCoreChainStore.state",
-          "line": 41,
+          "line": 45,
           "kind": "method"
         },
         {
           "name": "DepartmentCoreChainStore.historyForSystem",
-          "line": 42,
+          "line": 46,
           "kind": "method"
         },
         {
           "name": "DepartmentCoreChainStore.start",
-          "line": 43,
+          "line": 47,
           "kind": "method"
         },
         {
           "name": "DepartmentCoreChainStore.execute",
-          "line": 87,
+          "line": 94,
           "kind": "method"
         },
         {
           "name": "DepartmentCoreChainStore.cancel",
-          "line": 128,
+          "line": 135,
           "kind": "method"
         },
         {
           "name": "DepartmentCoreChainStore.continue",
-          "line": 136,
-          "kind": "method"
-        },
-        {
-          "name": "DepartmentCoreChainStore.evidence",
           "line": 143,
           "kind": "method"
         },
         {
-          "name": "DepartmentCoreChainStore.close",
-          "line": 149,
+          "name": "DepartmentCoreChainStore.evidence",
+          "line": 150,
           "kind": "method"
+        },
+        {
+          "name": "DepartmentCoreChainStore.close",
+          "line": 156,
+          "kind": "method"
+        }
+      ]
+    },
+    {
+      "file": "src/adapters/regression/chains/core-chain-submit-cancel.ts",
+      "category": "申样回归执行",
+      "purpose": "core chain submit cancel",
+      "lines": 491,
+      "previousPaths": [],
+      "symbols": [
+        {
+          "name": "Row",
+          "line": 6,
+          "kind": "TypeAliasDeclaration"
+        },
+        {
+          "name": "JourneyPatch",
+          "line": 7,
+          "kind": "TypeAliasDeclaration"
+        },
+        {
+          "name": "Receipt",
+          "line": 8,
+          "kind": "TypeAliasDeclaration"
+        },
+        {
+          "name": "MutationGate",
+          "line": 29,
+          "kind": "TypeAliasDeclaration"
+        },
+        {
+          "name": "JourneyState",
+          "line": 48,
+          "kind": "TypeAliasDeclaration"
+        },
+        {
+          "name": "submitCancelStepIds",
+          "line": 53,
+          "kind": "exported value"
+        },
+        {
+          "name": "createMutationGate",
+          "line": 54,
+          "kind": "exported value"
+        },
+        {
+          "name": "createJourney",
+          "line": 56,
+          "kind": "exported value"
+        },
+        {
+          "name": "unique",
+          "line": 65,
+          "kind": "FunctionDeclaration"
+        },
+        {
+          "name": "choose",
+          "line": 70,
+          "kind": "FunctionDeclaration"
+        },
+        {
+          "name": "go",
+          "line": 76,
+          "kind": "FunctionDeclaration"
+        },
+        {
+          "name": "apiGet",
+          "line": 79,
+          "kind": "FunctionDeclaration"
+        },
+        {
+          "name": "submitState",
+          "line": 93,
+          "kind": "FunctionDeclaration"
+        },
+        {
+          "name": "waitSubmit",
+          "line": 97,
+          "kind": "FunctionDeclaration"
+        },
+        {
+          "name": "waitResponse",
+          "line": 107,
+          "kind": "FunctionDeclaration"
+        },
+        {
+          "name": "openHome",
+          "line": 118,
+          "kind": "FunctionDeclaration"
+        },
+        {
+          "name": "RowSnapshot",
+          "line": 124,
+          "kind": "TypeAliasDeclaration"
+        },
+        {
+          "name": "rowSnapshot",
+          "line": 125,
+          "kind": "FunctionDeclaration"
+        },
+        {
+          "name": "fillBook",
+          "line": 129,
+          "kind": "FunctionDeclaration"
+        },
+        {
+          "name": "totals",
+          "line": 154,
+          "kind": "FunctionDeclaration"
+        },
+        {
+          "name": "expectTotals",
+          "line": 158,
+          "kind": "FunctionDeclaration"
+        },
+        {
+          "name": "baseline",
+          "line": 166,
+          "kind": "FunctionDeclaration"
+        },
+        {
+          "name": "chooseCustomer",
+          "line": 175,
+          "kind": "FunctionDeclaration"
+        },
+        {
+          "name": "checkSubmitCancelStep",
+          "line": 191,
+          "kind": "FunctionDeclaration"
+        },
+        {
+          "name": "releaseChainMutation",
+          "line": 432,
+          "kind": "FunctionDeclaration"
         }
       ]
     },
@@ -4678,209 +5012,224 @@
       "file": "src/adapters/regression/execution/module-execution-service.ts",
       "category": "申样回归执行",
       "purpose": "模块版本、执行任务、步骤准备和结果汇总",
-      "lines": 809,
+      "lines": 951,
       "previousPaths": [
         "src/adapters/dify-web-modules.ts"
       ],
       "symbols": [
         {
           "name": "moduleDigest",
-          "line": 26,
+          "line": 30,
           "kind": "exported value"
         },
         {
           "name": "Outcome",
-          "line": 30,
+          "line": 34,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "WebModule",
-          "line": 31,
+          "line": 35,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "WebModuleResult",
-          "line": 51,
+          "line": 55,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "moduleOutcome",
-          "line": 73,
+          "line": 77,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "independentRecordScope",
-          "line": 74,
+          "line": 78,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "jobOutcome",
-          "line": 75,
+          "line": 79,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "executionDigest",
-          "line": 76,
+          "line": 80,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "Phase",
-          "line": 77,
+          "line": 81,
+          "kind": "TypeAliasDeclaration"
+        },
+        {
+          "name": "ApprovalWait",
+          "line": 82,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "WebModuleJob",
-          "line": 78,
+          "line": 83,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "WebModuleDependencies",
-          "line": 121,
+          "line": 130,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "moduleTarget",
-          "line": 150,
+          "line": 162,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "checkModulePlan",
-          "line": 161,
+          "line": 173,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "DifyWebModuleStore",
-          "line": 179,
+          "line": 191,
           "kind": "ClassDeclaration"
         },
         {
           "name": "DifyWebModuleStore.close",
-          "line": 195,
-          "kind": "method"
-        },
-        {
-          "name": "DifyWebModuleStore.list",
           "line": 207,
           "kind": "method"
         },
         {
+          "name": "DifyWebModuleStore.list",
+          "line": 219,
+          "kind": "method"
+        },
+        {
           "name": "DifyWebModuleStore.save",
-          "line": 208,
+          "line": 220,
           "kind": "method"
         },
         {
           "name": "DifyWebModuleStore.get",
-          "line": 215,
+          "line": 227,
           "kind": "method"
         },
         {
           "name": "DifyWebModuleStore.state",
-          "line": 221,
+          "line": 233,
           "kind": "method"
         },
         {
           "name": "DifyWebModuleStore.getModule",
-          "line": 222,
+          "line": 234,
           "kind": "method"
         },
         {
           "name": "DifyWebModuleStore.getJob",
-          "line": 223,
+          "line": 235,
           "kind": "method"
         },
         {
           "name": "DifyWebModuleStore.prepareResourceModule",
-          "line": 225,
+          "line": 237,
           "kind": "method"
         },
         {
           "name": "DifyWebModuleStore.commitResourceModule",
-          "line": 252,
+          "line": 264,
           "kind": "method"
         },
         {
           "name": "DifyWebModuleStore.revisePrerequisites",
-          "line": 256,
+          "line": 268,
           "kind": "method"
         },
         {
           "name": "DifyWebModuleStore.reviseCase",
-          "line": 279,
+          "line": 291,
           "kind": "method"
         },
         {
           "name": "DifyWebModuleStore.import",
-          "line": 319,
+          "line": 331,
           "kind": "method"
         },
         {
           "name": "DifyWebModuleStore.start",
-          "line": 361,
+          "line": 373,
           "kind": "method"
         },
         {
           "name": "DifyWebModuleStore.markdown",
-          "line": 425,
+          "line": 447,
           "kind": "method"
         },
         {
           "name": "DifyWebModuleStore.reportForExport",
-          "line": 435,
+          "line": 457,
           "kind": "method"
         },
         {
           "name": "DifyWebModuleStore.readiness",
-          "line": 436,
+          "line": 458,
           "kind": "method"
         },
         {
           "name": "DifyWebModuleStore.event",
-          "line": 448,
+          "line": 470,
           "kind": "method"
         },
         {
           "name": "DifyWebModuleStore.launch",
-          "line": 449,
+          "line": 471,
           "kind": "method"
         },
         {
           "name": "DifyWebModuleStore.cancel",
-          "line": 450,
+          "line": 472,
           "kind": "method"
         },
         {
           "name": "DifyWebModuleStore.continue",
-          "line": 459,
-          "kind": "method"
-        },
-        {
-          "name": "DifyWebModuleStore.retry",
-          "line": 466,
-          "kind": "method"
-        },
-        {
-          "name": "DifyWebModuleStore.cloud",
           "line": 481,
           "kind": "method"
         },
         {
+          "name": "DifyWebModuleStore.retry",
+          "line": 488,
+          "kind": "method"
+        },
+        {
+          "name": "DifyWebModuleStore.cloud",
+          "line": 503,
+          "kind": "method"
+        },
+        {
           "name": "DifyWebModuleStore.capture",
-          "line": 502,
+          "line": 524,
+          "kind": "method"
+        },
+        {
+          "name": "DifyWebModuleStore.approvalDependent",
+          "line": 541,
+          "kind": "method"
+        },
+        {
+          "name": "DifyWebModuleStore.approvalPhase",
+          "line": 549,
           "kind": "method"
         },
         {
           "name": "DifyWebModuleStore.report",
-          "line": 519,
+          "line": 603,
           "kind": "method"
         },
         {
           "name": "DifyWebModuleStore.renderReport",
-          "line": 557,
+          "line": 641,
           "kind": "method"
         },
         {
           "name": "DifyWebModuleStore.run",
-          "line": 558,
+          "line": 642,
           "kind": "method"
         }
       ]
@@ -4905,7 +5254,7 @@
       "file": "src/adapters/regression/exports/script-package.ts",
       "category": "申样回归执行",
       "purpose": "逐模块脚本包组装",
-      "lines": 125,
+      "lines": 133,
       "previousPaths": [
         "src/adapters/dify-script-package.ts"
       ],
@@ -4946,55 +5295,167 @@
       "file": "src/adapters/regression/notifications/batch-notifier.ts",
       "category": "申样回归执行",
       "purpose": "批次通知、通知重试和失败信息",
-      "lines": 168,
+      "lines": 286,
       "previousPaths": [
         "src/adapters/dify-batch-notifier.ts"
       ],
       "symbols": [
         {
           "name": "Payload",
-          "line": 7,
+          "line": 10,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "Transport",
-          "line": 19,
+          "line": 27,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "difyNotificationWebhook",
-          "line": 22,
+          "line": 59,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "send",
-          "line": 36,
+          "line": 73,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "DifyBatchNotifier",
-          "line": 51,
+          "line": 88,
           "kind": "ClassDeclaration"
         },
         {
           "name": "DifyBatchNotifier.configured",
-          "line": 55,
+          "line": 92,
           "kind": "method"
         },
         {
           "name": "DifyBatchNotifier.deliver",
-          "line": 56,
+          "line": 93,
           "kind": "method"
         },
         {
           "name": "DifyBatchNotifier.image",
-          "line": 61,
+          "line": 98,
+          "kind": "method"
+        },
+        {
+          "name": "DifyBatchNotifier.reportFile",
+          "line": 125,
+          "kind": "method"
+        },
+        {
+          "name": "DifyBatchNotifier.uploadReport",
+          "line": 146,
           "kind": "method"
         },
         {
           "name": "DifyBatchNotifier.deliverNow",
-          "line": 87,
+          "line": 163,
           "kind": "method"
+        },
+        {
+          "name": "sendApprovalNotice",
+          "line": 275,
+          "kind": "FunctionDeclaration"
+        }
+      ]
+    },
+    {
+      "file": "src/adapters/regression/resources/case-import-matching.ts",
+      "category": "申样回归执行",
+      "purpose": "case import matching",
+      "lines": 72,
+      "previousPaths": [],
+      "symbols": [
+        {
+          "name": "normalizeCaseText",
+          "line": 6,
+          "kind": "exported value"
+        },
+        {
+          "name": "caseTextSimilarity",
+          "line": 17,
+          "kind": "FunctionDeclaration"
+        },
+        {
+          "name": "importArea",
+          "line": 21,
+          "kind": "FunctionDeclaration"
+        },
+        {
+          "name": "matchImportedCase",
+          "line": 26,
+          "kind": "FunctionDeclaration"
+        },
+        {
+          "name": "inferImportModule",
+          "line": 40,
+          "kind": "FunctionDeclaration"
+        }
+      ]
+    },
+    {
+      "file": "src/adapters/regression/resources/case-markdown-import.ts",
+      "category": "申样回归执行",
+      "purpose": "case markdown import",
+      "lines": 165,
+      "previousPaths": [],
+      "symbols": [
+        {
+          "name": "CaseVersionRow",
+          "line": 4,
+          "kind": "TypeAliasDeclaration"
+        },
+        {
+          "name": "Field",
+          "line": 15,
+          "kind": "TypeAliasDeclaration"
+        },
+        {
+          "name": "cells",
+          "line": 38,
+          "kind": "FunctionDeclaration"
+        },
+        {
+          "name": "Block",
+          "line": 55,
+          "kind": "TypeAliasDeclaration"
+        },
+        {
+          "name": "parseCaseVersionMarkdown",
+          "line": 58,
+          "kind": "FunctionDeclaration"
+        }
+      ]
+    },
+    {
+      "file": "src/adapters/regression/resources/case-markdown-tree.ts",
+      "category": "申样回归执行",
+      "purpose": "case markdown tree",
+      "lines": 45,
+      "previousPaths": [],
+      "symbols": [
+        {
+          "name": "Priority",
+          "line": 3,
+          "kind": "TypeAliasDeclaration"
+        },
+        {
+          "name": "TreeCase",
+          "line": 4,
+          "kind": "TypeAliasDeclaration"
+        },
+        {
+          "name": "Node",
+          "line": 5,
+          "kind": "TypeAliasDeclaration"
+        },
+        {
+          "name": "parseMarkdownCaseTree",
+          "line": 9,
+          "kind": "FunctionDeclaration"
         }
       ]
     },
@@ -5002,27 +5463,27 @@
       "file": "src/adapters/regression/resources/case-version-import.ts",
       "category": "申样回归执行",
       "purpose": "case version import",
-      "lines": 77,
+      "lines": 125,
       "previousPaths": [],
       "symbols": [
         {
           "name": "Row",
-          "line": 6,
+          "line": 8,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "rows",
-          "line": 9,
+          "line": 11,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "caseVersionInput",
-          "line": 35,
+          "line": 38,
           "kind": "exported value"
         },
         {
           "name": "prepareCaseVersion",
-          "line": 37,
+          "line": 40,
           "kind": "FunctionDeclaration"
         }
       ]
@@ -5031,42 +5492,42 @@
       "file": "src/adapters/regression/resources/project-resource-contract.ts",
       "category": "申样回归执行",
       "purpose": "资源定义、差异与前置引用校验",
-      "lines": 83,
+      "lines": 84,
       "previousPaths": [],
       "symbols": [
         {
           "name": "projectResourceSchema",
-          "line": 22,
+          "line": 23,
           "kind": "exported value"
         },
         {
           "name": "ProjectResources",
-          "line": 29,
-          "kind": "TypeAliasDeclaration"
-        },
-        {
-          "name": "ResourceCase",
           "line": 30,
           "kind": "TypeAliasDeclaration"
         },
         {
-          "name": "resourceKey",
+          "name": "ResourceCase",
           "line": 31,
-          "kind": "exported value"
+          "kind": "TypeAliasDeclaration"
         },
         {
-          "name": "resourceDigest",
+          "name": "resourceKey",
           "line": 32,
           "kind": "exported value"
         },
         {
+          "name": "resourceDigest",
+          "line": 33,
+          "kind": "exported value"
+        },
+        {
           "name": "validateProjectResources",
-          "line": 35,
+          "line": 36,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "compareProjectResources",
-          "line": 74,
+          "line": 75,
           "kind": "FunctionDeclaration"
         }
       ]
@@ -5089,22 +5550,22 @@
       "file": "src/adapters/regression/resources/script-coverage.ts",
       "category": "申样回归执行",
       "purpose": "script coverage",
-      "lines": 26,
+      "lines": 27,
       "previousPaths": [],
       "symbols": [
         {
           "name": "ScriptSupport",
-          "line": 4,
+          "line": 5,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "scriptSupport",
-          "line": 6,
+          "line": 7,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "scriptCoverage",
-          "line": 22,
+          "line": 23,
           "kind": "FunctionDeclaration"
         }
       ]
@@ -5137,7 +5598,7 @@
       "file": "src/adapters/regression/scenarios/application/client-validation.ts",
       "category": "申样回归执行",
       "purpose": "前端拦截、按钮与字段校验",
-      "lines": 269,
+      "lines": 271,
       "previousPaths": [
         "src/adapters/dify-client-validation-scenarios.ts"
       ],
@@ -5174,12 +5635,12 @@
         },
         {
           "name": "validationAppearance",
-          "line": 247,
+          "line": 249,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "verifyClientValidation",
-          "line": 250,
+          "line": 252,
           "kind": "FunctionDeclaration"
         }
       ]
@@ -5414,7 +5875,7 @@
       "file": "src/adapters/regression/scenarios/books/book-search.ts",
       "category": "申样回归执行",
       "purpose": "图书编码、商品查询与图书字段",
-      "lines": 265,
+      "lines": 261,
       "previousPaths": [
         "src/adapters/dify-book-scenarios.ts"
       ],
@@ -5922,6 +6383,40 @@
       ]
     },
     {
+      "file": "src/adapters/regression/scenarios/records/employee-application-readonly.ts",
+      "category": "申样回归执行",
+      "purpose": "employee application readonly",
+      "lines": 204,
+      "previousPaths": [],
+      "symbols": [
+        {
+          "name": "employeeApplicationReadOnlyKind",
+          "line": 27,
+          "kind": "FunctionDeclaration"
+        },
+        {
+          "name": "reviewEmployeeApplicationReadOnly",
+          "line": 30,
+          "kind": "FunctionDeclaration"
+        },
+        {
+          "name": "Row",
+          "line": 39,
+          "kind": "TypeAliasDeclaration"
+        },
+        {
+          "name": "Result",
+          "line": 40,
+          "kind": "TypeAliasDeclaration"
+        },
+        {
+          "name": "verifyEmployeeApplicationReadOnly",
+          "line": 45,
+          "kind": "FunctionDeclaration"
+        }
+      ]
+    },
+    {
       "file": "src/adapters/regression/scenarios/scenario-planner.ts",
       "category": "申样回归执行",
       "purpose": "只读业务场景的步骤规划与独立性判定",
@@ -6064,6 +6559,25 @@
           "name": "RunReportStore.saveMetadata",
           "line": 65,
           "kind": "method"
+        }
+      ]
+    },
+    {
+      "file": "src/adapters/reports/simple-xlsx.ts",
+      "category": "运行报告",
+      "purpose": "simple xlsx",
+      "lines": 31,
+      "previousPaths": [],
+      "symbols": [
+        {
+          "name": "SheetRow",
+          "line": 10,
+          "kind": "TypeAliasDeclaration"
+        },
+        {
+          "name": "buildXlsx",
+          "line": 13,
+          "kind": "FunctionDeclaration"
         }
       ]
     },
@@ -8678,7 +9192,7 @@
       "file": "src/domain/cases/case-script-contract.ts",
       "category": "规则与数据契约",
       "purpose": "case script contract",
-      "lines": 56,
+      "lines": 57,
       "previousPaths": [
         "src/domain/case-script-editor-contract.ts"
       ],
@@ -8705,7 +9219,7 @@
         },
         {
           "name": "CaseEditorCatalog",
-          "line": 38,
+          "line": 39,
           "kind": "TypeAliasDeclaration"
         }
       ]
@@ -8742,6 +9256,30 @@
         {
           "name": "supportsDepartmentDatabase",
           "line": 21,
+          "kind": "FunctionDeclaration"
+        }
+      ]
+    },
+    {
+      "file": "src/domain/documents/cases/approval-dependency.ts",
+      "category": "网页测试",
+      "purpose": "approval dependency",
+      "lines": 31,
+      "previousPaths": [],
+      "symbols": [
+        {
+          "name": "Step",
+          "line": 2,
+          "kind": "TypeAliasDeclaration"
+        },
+        {
+          "name": "ApprovalDependencyInput",
+          "line": 8,
+          "kind": "TypeAliasDeclaration"
+        },
+        {
+          "name": "approvalDependencyOf",
+          "line": 14,
           "kind": "FunctionDeclaration"
         }
       ]
@@ -9076,7 +9614,7 @@
       "file": "src/domain/documents/cases/case-validation.ts",
       "category": "网页测试",
       "purpose": "case validation",
-      "lines": 327,
+      "lines": 384,
       "previousPaths": [
         "src/domain/document-case-validation.ts"
       ],
@@ -9088,7 +9626,7 @@
         },
         {
           "name": "validateCasesPreservingGenerationTrace",
-          "line": 294,
+          "line": 351,
           "kind": "FunctionDeclaration"
         }
       ]
@@ -9580,7 +10118,7 @@
       "file": "src/domain/documents/shared/test-model.ts",
       "category": "网页测试",
       "purpose": "test model",
-      "lines": 800,
+      "lines": 818,
       "previousPaths": [
         "src/domain/document-test-model.ts"
       ],
@@ -9592,247 +10130,247 @@
         },
         {
           "name": "CasePriority",
-          "line": 125,
-          "kind": "TypeAliasDeclaration"
-        },
-        {
-          "name": "CaseLifecycleStatus",
-          "line": 126,
-          "kind": "TypeAliasDeclaration"
-        },
-        {
-          "name": "SideEffectRisk",
-          "line": 127,
-          "kind": "TypeAliasDeclaration"
-        },
-        {
-          "name": "DocumentRunMode",
-          "line": 128,
-          "kind": "TypeAliasDeclaration"
-        },
-        {
-          "name": "DocumentRunScopePlan",
-          "line": 129,
-          "kind": "TypeAliasDeclaration"
-        },
-        {
-          "name": "ExecutionRoute",
-          "line": 138,
-          "kind": "TypeAliasDeclaration"
-        },
-        {
-          "name": "CaseGenerationTrace",
           "line": 139,
           "kind": "TypeAliasDeclaration"
         },
         {
+          "name": "CaseLifecycleStatus",
+          "line": 140,
+          "kind": "TypeAliasDeclaration"
+        },
+        {
+          "name": "SideEffectRisk",
+          "line": 141,
+          "kind": "TypeAliasDeclaration"
+        },
+        {
+          "name": "DocumentRunMode",
+          "line": 142,
+          "kind": "TypeAliasDeclaration"
+        },
+        {
+          "name": "DocumentRunScopePlan",
+          "line": 143,
+          "kind": "TypeAliasDeclaration"
+        },
+        {
+          "name": "ExecutionRoute",
+          "line": 152,
+          "kind": "TypeAliasDeclaration"
+        },
+        {
+          "name": "CaseGenerationTrace",
+          "line": 153,
+          "kind": "TypeAliasDeclaration"
+        },
+        {
           "name": "BrowserCheck",
-          "line": 147,
+          "line": 161,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "StepGenerationLocatorEvidence",
-          "line": 198,
+          "line": 216,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "StepGenerationPageEvidenceReference",
-          "line": 203,
+          "line": 221,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "PageExplorationTraceEntry",
-          "line": 210,
+          "line": 228,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "StepGenerationPageEvidence",
-          "line": 222,
+          "line": 240,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "StepGenerationCaseResult",
-          "line": 234,
-          "kind": "TypeAliasDeclaration"
-        },
-        {
-          "name": "DocumentSiteVersion",
           "line": 252,
           "kind": "TypeAliasDeclaration"
         },
         {
+          "name": "DocumentSiteVersion",
+          "line": 270,
+          "kind": "TypeAliasDeclaration"
+        },
+        {
           "name": "DocumentProjectPlatform",
-          "line": 261,
+          "line": 279,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "DocumentProjectPlatformSelection",
-          "line": 262,
+          "line": 280,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "DocumentProjectExecutionConfig",
-          "line": 268,
+          "line": 286,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "DocumentStepRevisionAdoption",
-          "line": 278,
+          "line": 296,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "documentProjectPlatformTemplates",
-          "line": 286,
+          "line": 304,
           "kind": "exported value"
         },
         {
           "name": "DocumentTestDataSet",
-          "line": 291,
+          "line": 309,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "DocumentSourceMaterial",
-          "line": 298,
+          "line": 316,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "DocumentImpactAnalysis",
-          "line": 306,
+          "line": 324,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "CaseGenerationProvenance",
-          "line": 321,
+          "line": 339,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "DocumentProject",
-          "line": 338,
+          "line": 356,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "DocumentProjectRevisionKind",
-          "line": 410,
+          "line": 428,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "DocumentProjectRevisionSummary",
-          "line": 411,
+          "line": 429,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "DocumentProjectRevision",
-          "line": 422,
+          "line": 440,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "DocumentProjectSessionStatus",
-          "line": 425,
+          "line": 443,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "DocumentStepProbe",
-          "line": 434,
+          "line": 452,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "CaseGenerationRequirementSnapshot",
-          "line": 446,
+          "line": 464,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "CaseResult",
-          "line": 455,
-          "kind": "TypeAliasDeclaration"
-        },
-        {
-          "name": "LaneResult",
-          "line": 465,
-          "kind": "TypeAliasDeclaration"
-        },
-        {
-          "name": "ComparisonResolution",
-          "line": 472,
-          "kind": "TypeAliasDeclaration"
-        },
-        {
-          "name": "DocumentCaseTriageCategory",
           "line": 473,
           "kind": "TypeAliasDeclaration"
         },
         {
-          "name": "DocumentCaseTriage",
-          "line": 474,
+          "name": "LaneResult",
+          "line": 483,
           "kind": "TypeAliasDeclaration"
         },
         {
-          "name": "CaseComparison",
-          "line": 479,
+          "name": "ComparisonResolution",
+          "line": 490,
           "kind": "TypeAliasDeclaration"
         },
         {
-          "name": "BaselineDisposition",
+          "name": "DocumentCaseTriageCategory",
           "line": 491,
           "kind": "TypeAliasDeclaration"
         },
         {
-          "name": "DocumentBaselineComparison",
+          "name": "DocumentCaseTriage",
           "line": 492,
           "kind": "TypeAliasDeclaration"
         },
         {
+          "name": "CaseComparison",
+          "line": 497,
+          "kind": "TypeAliasDeclaration"
+        },
+        {
+          "name": "BaselineDisposition",
+          "line": 509,
+          "kind": "TypeAliasDeclaration"
+        },
+        {
+          "name": "DocumentBaselineComparison",
+          "line": 510,
+          "kind": "TypeAliasDeclaration"
+        },
+        {
           "name": "CoverageSummary",
-          "line": 500,
+          "line": 518,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "DocumentRunDiagnostic",
-          "line": 505,
+          "line": 523,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "DocumentRunBaselineSnapshot",
-          "line": 513,
+          "line": 531,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "DocumentRunEvidence",
-          "line": 526,
+          "line": 544,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "AdoptedRecoveryAdvice",
-          "line": 539,
+          "line": 557,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "CheckpointRecoveryRequest",
-          "line": 552,
+          "line": 570,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "DocumentRun",
-          "line": 559,
+          "line": 577,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "DocumentRunProgress",
-          "line": 641,
+          "line": 659,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "DocumentRunHandoff",
-          "line": 666,
+          "line": 684,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "ExecutionJournal",
-          "line": 689,
+          "line": 707,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "DocumentRunRecovery",
-          "line": 757,
+          "line": 775,
           "kind": "TypeAliasDeclaration"
         }
       ]
@@ -9993,6 +10531,20 @@
       ]
     },
     {
+      "file": "src/domain/regression/brief-detail.ts",
+      "category": "申样回归执行",
+      "purpose": "brief detail",
+      "lines": 26,
+      "previousPaths": [],
+      "symbols": [
+        {
+          "name": "briefDetail",
+          "line": 3,
+          "kind": "FunctionDeclaration"
+        }
+      ]
+    },
+    {
       "file": "src/domain/regression/case-baseline-contract.ts",
       "category": "申样回归执行",
       "purpose": "case baseline contract",
@@ -10053,59 +10605,59 @@
       "file": "src/domain/regression/core-chain-definitions.ts",
       "category": "申样回归执行",
       "purpose": "四条核心链路及步骤顺序、原始用例引用",
-      "lines": 95,
+      "lines": 96,
       "previousPaths": [
         "src/domain/department-core-chains.ts"
       ],
       "symbols": [
         {
           "name": "CoreStatus",
-          "line": 2,
+          "line": 8,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "CoreStep",
-          "line": 3,
-          "kind": "TypeAliasDeclaration"
-        },
-        {
-          "name": "CoreChain",
           "line": 9,
           "kind": "TypeAliasDeclaration"
         },
         {
+          "name": "CoreChain",
+          "line": 15,
+          "kind": "TypeAliasDeclaration"
+        },
+        {
           "name": "departmentCoreChains",
-          "line": 16,
+          "line": 22,
           "kind": "exported value"
         },
         {
           "name": "CoreSource",
-          "line": 45,
+          "line": 46,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "CoreStepResult",
-          "line": 53,
+          "line": 54,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "CoreChainResult",
-          "line": 63,
+          "line": 64,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "CoreRun",
-          "line": 67,
+          "line": 68,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "coreChainStatus",
-          "line": 89,
+          "line": 90,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "CoreState",
-          "line": 90,
+          "line": 91,
           "kind": "TypeAliasDeclaration"
         }
       ]
@@ -10114,7 +10666,7 @@
       "file": "src/domain/regression/module-catalog-contract.ts",
       "category": "申样回归执行",
       "purpose": "module catalog contract",
-      "lines": 110,
+      "lines": 118,
       "previousPaths": [
         "src/domain/system-module-contract.ts"
       ],
@@ -10126,37 +10678,37 @@
         },
         {
           "name": "ModuleVersion",
-          "line": 22,
+          "line": 24,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "FixedModule",
-          "line": 33,
+          "line": 35,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "BatchEntry",
-          "line": 46,
+          "line": 52,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "RegressionBatch",
-          "line": 57,
+          "line": 65,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "BatchView",
-          "line": 79,
+          "line": 87,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "AccountView",
-          "line": 83,
+          "line": 91,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "SystemModuleState",
-          "line": 90,
+          "line": 98,
           "kind": "TypeAliasDeclaration"
         }
       ]
@@ -11450,7 +12002,7 @@
       "file": "src/interfaces/http/regression/regression-routes.ts",
       "category": "申样回归执行",
       "purpose": "执行测试、用例编辑、核心链路及脚本下载 HTTP 接口",
-      "lines": 479,
+      "lines": 494,
       "previousPaths": [
         "src/interfaces/http/dify-regression-routes.ts"
       ],
@@ -11636,7 +12188,7 @@
       "file": "src/interfaces/mcp/case-maintenance-tools.ts",
       "category": "公共基础",
       "purpose": "case maintenance tools",
-      "lines": 21,
+      "lines": 22,
       "previousPaths": [],
       "symbols": [
         {
@@ -11650,7 +12202,7 @@
       "file": "src/interfaces/mcp/connection-package.ts",
       "category": "公共基础",
       "purpose": "connection package",
-      "lines": 12,
+      "lines": 13,
       "previousPaths": [],
       "symbols": [
         {
@@ -14572,6 +15124,20 @@
       ]
     },
     {
+      "file": "tests/regression/chains/core-chain-submit-cancel.test.mjs",
+      "category": "申样回归执行",
+      "purpose": "core chain submit cancel.test",
+      "lines": 103,
+      "previousPaths": [],
+      "symbols": [
+        {
+          "name": "route",
+          "line": 7,
+          "kind": "FunctionDeclaration"
+        }
+      ]
+    },
+    {
       "file": "tests/regression/config/approval-templates.test.mjs",
       "category": "申样回归执行",
       "purpose": "approval templates.test",
@@ -14678,6 +15244,14 @@
           "kind": "FunctionDeclaration"
         }
       ]
+    },
+    {
+      "file": "tests/regression/resources/case-markdown-import.test.mjs",
+      "category": "申样回归执行",
+      "purpose": "case markdown import.test",
+      "lines": 137,
+      "previousPaths": [],
+      "symbols": []
     },
     {
       "file": "tests/regression/resources/case-version-import.test.mjs",
@@ -15174,7 +15748,7 @@
       "file": "web/src/app/styles/base.css",
       "category": "工作台与侧栏",
       "purpose": "base（页面样式）",
-      "lines": 1451,
+      "lines": 1481,
       "previousPaths": [
         "web/src/styles.css"
       ],
@@ -15184,7 +15758,7 @@
       "file": "web/src/app/styles/execution-base.css",
       "category": "工作台与侧栏",
       "purpose": "execution base（页面样式）",
-      "lines": 1819,
+      "lines": 1856,
       "previousPaths": [
         "web/src/dify-workbench-base.css"
       ],
@@ -15214,7 +15788,7 @@
       "file": "web/src/app/styles/workbench.css",
       "category": "工作台与侧栏",
       "purpose": "工作台侧栏、页面装配与导航（页面样式）",
-      "lines": 353,
+      "lines": 374,
       "previousPaths": [
         "web/src/workbench-design.css"
       ],
@@ -15224,139 +15798,139 @@
       "file": "web/src/app/workbench.tsx",
       "category": "工作台与侧栏",
       "purpose": "工作台侧栏、页面装配与导航",
-      "lines": 752,
+      "lines": 737,
       "previousPaths": [
         "web/src/workbench.tsx"
       ],
       "symbols": [
         {
           "name": "Notice",
-          "line": 17,
+          "line": 19,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "ProjectProfile",
-          "line": 21,
+          "line": 23,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "ProjectRun",
-          "line": 26,
+          "line": 28,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "ProjectScript",
-          "line": 50,
+          "line": 52,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "PreparationTask",
-          "line": 104,
+          "line": 106,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "TaskFileRole",
-          "line": 117,
+          "line": 119,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "api",
-          "line": 121,
+          "line": 123,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "Icon",
-          "line": 136,
+          "line": 138,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "pretty",
-          "line": 167,
-          "kind": "FunctionDeclaration"
-        },
-        {
-          "name": "dateText",
-          "line": 168,
-          "kind": "FunctionDeclaration"
-        },
-        {
-          "name": "duration",
           "line": 169,
           "kind": "FunctionDeclaration"
         },
         {
-          "name": "App",
+          "name": "dateText",
           "line": 170,
           "kind": "FunctionDeclaration"
         },
         {
+          "name": "duration",
+          "line": 171,
+          "kind": "FunctionDeclaration"
+        },
+        {
+          "name": "App",
+          "line": 172,
+          "kind": "FunctionDeclaration"
+        },
+        {
           "name": "NavItem",
-          "line": 599,
+          "line": 584,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "pageTitle",
-          "line": 608,
+          "line": 593,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "RunResults",
-          "line": 609,
+          "line": 594,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "Metric",
-          "line": 635,
+          "line": 620,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "AssertionCard",
-          "line": 640,
+          "line": 625,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "EvidenceDetail",
-          "line": 655,
+          "line": 640,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "EvidenceSection",
-          "line": 660,
+          "line": 645,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "EventStream",
-          "line": 663,
+          "line": 648,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "EventEntry",
-          "line": 669,
+          "line": 654,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "EventIcon",
-          "line": 676,
+          "line": 661,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "HistoryPage",
-          "line": 679,
+          "line": 664,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "ProjectProfilesPage",
-          "line": 686,
+          "line": 671,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "RegressionPage",
-          "line": 740,
+          "line": 725,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "ArchitecturePage",
-          "line": 747,
+          "line": 732,
           "kind": "FunctionDeclaration"
         }
       ]
@@ -15629,6 +16203,25 @@
       ]
     },
     {
+      "file": "web/src/features/case-scripts/case-display-number.ts",
+      "category": "用例与脚本",
+      "purpose": "case display number",
+      "lines": 22,
+      "previousPaths": [],
+      "symbols": [
+        {
+          "name": "CaseLike",
+          "line": 1,
+          "kind": "TypeAliasDeclaration"
+        },
+        {
+          "name": "caseDisplayNumber",
+          "line": 11,
+          "kind": "FunctionDeclaration"
+        }
+      ]
+    },
+    {
       "file": "web/src/features/case-scripts/case-editor-ai-guide.tsx",
       "category": "用例与脚本",
       "purpose": "AI编辑器MCP接入说明及本机连接包下载",
@@ -15680,42 +16273,42 @@
       "file": "web/src/features/case-scripts/case-editor-diff.tsx",
       "category": "用例与脚本",
       "purpose": "用例与脚本修改对比",
-      "lines": 103,
+      "lines": 104,
       "previousPaths": [],
       "symbols": [
         {
           "name": "CaseEditorFields",
-          "line": 3,
+          "line": 4,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "CaseDiffTab",
-          "line": 10,
-          "kind": "TypeAliasDeclaration"
-        },
-        {
-          "name": "Line",
           "line": 11,
           "kind": "TypeAliasDeclaration"
         },
         {
+          "name": "Line",
+          "line": 12,
+          "kind": "TypeAliasDeclaration"
+        },
+        {
           "name": "Row",
-          "line": 15,
+          "line": 16,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "lineRows",
-          "line": 21,
+          "line": 22,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "Props",
-          "line": 69,
+          "line": 70,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "CaseEditorDiff",
-          "line": 80,
+          "line": 81,
           "kind": "FunctionDeclaration"
         }
       ]
@@ -15724,27 +16317,32 @@
       "file": "web/src/features/case-scripts/case-editor-resources.tsx",
       "category": "用例与脚本",
       "purpose": "网页资源导出、导入预览和新版本应用",
-      "lines": 46,
+      "lines": 83,
       "previousPaths": [],
       "symbols": [
         {
-          "name": "ResourceFile",
+          "name": "ResourceCase",
           "line": 2,
           "kind": "TypeAliasDeclaration"
         },
         {
+          "name": "ResourceFile",
+          "line": 3,
+          "kind": "TypeAliasDeclaration"
+        },
+        {
           "name": "Preview",
-          "line": 4,
+          "line": 5,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "request",
-          "line": 6,
+          "line": 7,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "CaseEditorResources",
-          "line": 12,
+          "line": 14,
           "kind": "FunctionDeclaration"
         }
       ]
@@ -15753,7 +16351,7 @@
       "file": "web/src/features/case-scripts/case-editor-review.css",
       "category": "用例与脚本",
       "purpose": "case editor review（页面样式）",
-      "lines": 98,
+      "lines": 142,
       "previousPaths": [],
       "symbols": []
     },
@@ -15761,7 +16359,7 @@
       "file": "web/src/features/case-scripts/case-script-editor.css",
       "category": "用例与脚本",
       "purpose": "用例和脚本编辑、前置关系、保存及版本（页面样式）",
-      "lines": 139,
+      "lines": 270,
       "previousPaths": [],
       "symbols": []
     },
@@ -15769,37 +16367,37 @@
       "file": "web/src/features/case-scripts/case-script-editor.tsx",
       "category": "用例与脚本",
       "purpose": "用例和脚本编辑、前置关系、保存及版本",
-      "lines": 288,
+      "lines": 349,
       "previousPaths": [],
       "symbols": [
         {
           "name": "CaseResultStatus",
-          "line": 18,
+          "line": 22,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "Fields",
-          "line": 21,
+          "line": 25,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "HistoryEntry",
-          "line": 22,
+          "line": 26,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "request",
-          "line": 28,
+          "line": 32,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "Chevron",
-          "line": 35,
+          "line": 39,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "CaseScriptEditor",
-          "line": 36,
+          "line": 40,
           "kind": "FunctionDeclaration"
         }
       ]
@@ -15808,22 +16406,27 @@
       "file": "web/src/features/case-scripts/case-version-import.tsx",
       "category": "用例与脚本",
       "purpose": "case version import",
-      "lines": 29,
+      "lines": 45,
       "previousPaths": [],
       "symbols": [
         {
-          "name": "Preview",
+          "name": "ComparisonRow",
           "line": 3,
           "kind": "TypeAliasDeclaration"
         },
         {
-          "name": "Upload",
+          "name": "Preview",
           "line": 4,
           "kind": "TypeAliasDeclaration"
         },
         {
-          "name": "CaseVersionImport",
+          "name": "Upload",
           "line": 5,
+          "kind": "TypeAliasDeclaration"
+        },
+        {
+          "name": "CaseVersionImport",
+          "line": 6,
           "kind": "FunctionDeclaration"
         }
       ]
@@ -17674,24 +18277,19 @@
       "file": "web/src/features/execution/core-chains/core-chain-results.tsx",
       "category": "执行测试",
       "purpose": "核心链路按顺序展示步骤结果",
-      "lines": 51,
+      "lines": 81,
       "previousPaths": [
         "web/src/department-core-chain-results.tsx"
       ],
       "symbols": [
         {
-          "name": "Counts",
-          "line": 4,
+          "name": "StepView",
+          "line": 7,
           "kind": "TypeAliasDeclaration"
         },
         {
-          "name": "CountsView",
-          "line": 7,
-          "kind": "FunctionDeclaration"
-        },
-        {
           "name": "CoreChainResults",
-          "line": 10,
+          "line": 20,
           "kind": "FunctionDeclaration"
         }
       ]
@@ -17700,24 +18298,24 @@
       "file": "web/src/features/execution/core-chains/core-chain-selector.tsx",
       "category": "执行测试",
       "purpose": "核心链路选择及启动入口",
-      "lines": 53,
+      "lines": 63,
       "previousPaths": [
         "web/src/department-core-chains.tsx"
       ],
       "symbols": [
         {
           "name": "api",
-          "line": 6,
+          "line": 7,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "DepartmentCoreChains",
-          "line": 12,
+          "line": 13,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "perform",
-          "line": 24,
+          "line": 31,
           "kind": "FunctionDeclaration"
         }
       ]
@@ -17726,17 +18324,36 @@
       "file": "web/src/features/execution/core-chains/core-chains.css",
       "category": "执行测试",
       "purpose": "core chains（页面样式）",
-      "lines": 28,
+      "lines": 38,
       "previousPaths": [
         "web/src/department-core-chains.css"
       ],
       "symbols": []
     },
     {
+      "file": "web/src/features/execution/cross-module-results.tsx",
+      "category": "执行测试",
+      "purpose": "cross module results",
+      "lines": 81,
+      "previousPaths": [],
+      "symbols": [
+        {
+          "name": "ResultRow",
+          "line": 4,
+          "kind": "TypeAliasDeclaration"
+        },
+        {
+          "name": "CrossModuleResults",
+          "line": 17,
+          "kind": "FunctionDeclaration"
+        }
+      ]
+    },
+    {
       "file": "web/src/features/execution/execution-page.css",
       "category": "执行测试",
       "purpose": "执行测试主页面：范围、模块、批次和执行结果（页面样式）",
-      "lines": 284,
+      "lines": 511,
       "previousPaths": [
         "web/src/system-module-workbench.css"
       ],
@@ -17746,159 +18363,154 @@
       "file": "web/src/features/execution/execution-page.tsx",
       "category": "执行测试",
       "purpose": "执行测试主页面：范围、模块、批次和执行结果",
-      "lines": 528,
+      "lines": 527,
       "previousPaths": [
         "web/src/system-module-workbench.tsx"
       ],
       "symbols": [
         {
           "name": "api",
-          "line": 41,
-          "kind": "FunctionDeclaration"
-        },
-        {
-          "name": "Modal",
-          "line": 62,
+          "line": 43,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "CasePack",
-          "line": 68,
+          "line": 64,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "ReportExport",
-          "line": 90,
+          "line": 86,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "ExecutionScope",
-          "line": 96,
+          "line": 92,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "CustomCaseSelection",
-          "line": 97,
+          "line": 93,
           "kind": "TypeAliasDeclaration"
         },
         {
           "name": "SystemModuleWorkbench",
-          "line": 101,
+          "line": 97,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "resetResults",
-          "line": 199,
-          "kind": "FunctionDeclaration"
-        },
-        {
-          "name": "scopeForBatch",
           "line": 200,
           "kind": "FunctionDeclaration"
         },
         {
-          "name": "selectBatch",
+          "name": "scopeForBatch",
           "line": 201,
           "kind": "FunctionDeclaration"
         },
         {
-          "name": "selectCore",
-          "line": 212,
+          "name": "selectBatch",
+          "line": 202,
           "kind": "FunctionDeclaration"
         },
         {
-          "name": "newDraft",
+          "name": "selectCore",
           "line": 213,
           "kind": "FunctionDeclaration"
         },
         {
-          "name": "changeScope",
+          "name": "newDraft",
           "line": 214,
           "kind": "FunctionDeclaration"
         },
         {
+          "name": "changeScope",
+          "line": 215,
+          "kind": "FunctionDeclaration"
+        },
+        {
           "name": "selectHistory",
-          "line": 225,
+          "line": 218,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "refreshCore",
-          "line": 233,
+          "line": 226,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "refresh",
-          "line": 270,
+          "line": 258,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "perform",
-          "line": 342,
+          "line": 331,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "openSystem",
-          "line": 361,
+          "line": 350,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "saveSystem",
-          "line": 362,
+          "line": 351,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "manage",
-          "line": 363,
+          "line": 352,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "savePack",
-          "line": 364,
+          "line": 353,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "showCases",
-          "line": 377,
+          "line": 366,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "exportReport",
-          "line": 378,
+          "line": 367,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "start",
-          "line": 387,
+          "line": 376,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "download",
-          "line": 397,
+          "line": 386,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "applyCustom",
-          "line": 413,
+          "line": 402,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "runCases",
-          "line": 423,
+          "line": 412,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "retestCase",
-          "line": 437,
+          "line": 426,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "retest",
-          "line": 446,
+          "line": 435,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "moduleResult",
-          "line": 454,
+          "line": 443,
           "kind": "FunctionDeclaration"
         }
       ]
@@ -18009,34 +18621,61 @@
       "file": "web/src/features/execution/selected-case-results.tsx",
       "category": "执行测试",
       "purpose": "所选范围的逐条结果展示",
-      "lines": 108,
+      "lines": 122,
       "previousPaths": [
         "web/src/system-module-selection-results.tsx"
       ],
       "symbols": [
         {
           "name": "Scope",
-          "line": 4,
-          "kind": "TypeAliasDeclaration"
-        },
-        {
-          "name": "Counts",
           "line": 5,
           "kind": "TypeAliasDeclaration"
         },
         {
-          "name": "CasePack",
+          "name": "Counts",
           "line": 6,
           "kind": "TypeAliasDeclaration"
         },
         {
+          "name": "CasePack",
+          "line": 7,
+          "kind": "TypeAliasDeclaration"
+        },
+        {
           "name": "CountsView",
-          "line": 17,
+          "line": 18,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "SelectionResults",
-          "line": 27,
+          "line": 28,
+          "kind": "FunctionDeclaration"
+        }
+      ]
+    },
+    {
+      "file": "web/src/features/project-status/project-status-page.css",
+      "category": "页面功能",
+      "purpose": "project status page（页面样式）",
+      "lines": 218,
+      "previousPaths": [],
+      "symbols": []
+    },
+    {
+      "file": "web/src/features/project-status/project-status-page.tsx",
+      "category": "页面功能",
+      "purpose": "project status page",
+      "lines": 189,
+      "previousPaths": [],
+      "symbols": [
+        {
+          "name": "request",
+          "line": 9,
+          "kind": "FunctionDeclaration"
+        },
+        {
+          "name": "ProjectStatusPage",
+          "line": 10,
           "kind": "FunctionDeclaration"
         }
       ]
@@ -18252,7 +18891,7 @@
       "file": "web/src/features/run-reports/run-reports.css",
       "category": "运行报告",
       "purpose": "运行报告列表、筛选、详情、名称备注和重要标记（页面样式）",
-      "lines": 9,
+      "lines": 208,
       "previousPaths": [],
       "symbols": []
     },
@@ -18264,43 +18903,43 @@
       "previousPaths": [],
       "symbols": [
         {
-          "name": "DownloadFormat",
-          "line": 5,
-          "kind": "TypeAliasDeclaration"
+          "name": "pageTokens",
+          "line": 7,
+          "kind": "FunctionDeclaration"
+        },
+        {
+          "name": "cleanDetail",
+          "line": 18,
+          "kind": "FunctionDeclaration"
         },
         {
           "name": "Icon",
-          "line": 14,
+          "line": 26,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "Badge",
-          "line": 17,
+          "line": 29,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "Counts",
-          "line": 21,
+          "line": 33,
           "kind": "FunctionDeclaration"
         },
         {
           "name": "request",
-          "line": 24,
-          "kind": "FunctionDeclaration"
-        },
-        {
-          "name": "Format",
-          "line": 31,
-          "kind": "FunctionDeclaration"
-        },
-        {
-          "name": "EditReport",
           "line": 36,
           "kind": "FunctionDeclaration"
         },
         {
+          "name": "EditReport",
+          "line": 44,
+          "kind": "FunctionDeclaration"
+        },
+        {
           "name": "RunReports",
-          "line": 51,
+          "line": 59,
           "kind": "FunctionDeclaration"
         },
         {
@@ -18461,6 +19100,99 @@
       "lines": 18,
       "previousPaths": [],
       "symbols": []
+    },
+    {
+      "file": "web/src/shared/case-evidence-dialog.css",
+      "category": "公共基础",
+      "purpose": "case evidence dialog（页面样式）",
+      "lines": 33,
+      "previousPaths": [],
+      "symbols": []
+    },
+    {
+      "file": "web/src/shared/case-evidence-dialog.tsx",
+      "category": "公共基础",
+      "purpose": "case evidence dialog",
+      "lines": 67,
+      "previousPaths": [],
+      "symbols": [
+        {
+          "name": "EvidenceCase",
+          "line": 4,
+          "kind": "TypeAliasDeclaration"
+        },
+        {
+          "name": "CaseEvidenceDialog",
+          "line": 27,
+          "kind": "FunctionDeclaration"
+        }
+      ]
+    },
+    {
+      "file": "web/src/shared/feedback.css",
+      "category": "公共基础",
+      "purpose": "feedback（页面样式）",
+      "lines": 22,
+      "previousPaths": [],
+      "symbols": []
+    },
+    {
+      "file": "web/src/shared/feedback.tsx",
+      "category": "公共基础",
+      "purpose": "feedback",
+      "lines": 76,
+      "previousPaths": [],
+      "symbols": [
+        {
+          "name": "ToastTone",
+          "line": 4,
+          "kind": "TypeAliasDeclaration"
+        },
+        {
+          "name": "ToastAction",
+          "line": 5,
+          "kind": "TypeAliasDeclaration"
+        },
+        {
+          "name": "ToastItem",
+          "line": 6,
+          "kind": "TypeAliasDeclaration"
+        },
+        {
+          "name": "ConfirmRequest",
+          "line": 7,
+          "kind": "TypeAliasDeclaration"
+        },
+        {
+          "name": "toast",
+          "line": 20,
+          "kind": "FunctionDeclaration"
+        },
+        {
+          "name": "confirmAction",
+          "line": 27,
+          "kind": "FunctionDeclaration"
+        },
+        {
+          "name": "FeedbackHost",
+          "line": 35,
+          "kind": "FunctionDeclaration"
+        }
+      ]
+    },
+    {
+      "file": "web/src/shared/modal.tsx",
+      "category": "公共基础",
+      "purpose": "modal",
+      "lines": 14,
+      "previousPaths": [],
+      "symbols": [
+        {
+          "name": "Modal",
+          "line": 3,
+          "kind": "FunctionDeclaration"
+        }
+      ]
     },
     {
       "file": "web/src/shared/project-selection.ts",

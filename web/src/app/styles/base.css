@@ -1452,3 +1452,29 @@ pre { margin: 0; max-height: 180px; overflow: auto; padding: 8px; color: #3e536c
 
 /* 全站整体放大：1.2 倍，命中所有页面（含运行报告） */
 .app-shell { zoom: 1.2; }
+
+/* zoom 1.2 补偿：去缩放内的 100vh，去掉页面多余滚动条 */
+.app-shell{min-height:calc(100vh / 1.2)}
+.agent-shell .workspace{min-height:calc(100vh / 1.2)}
+.sidebar,.app-shell.agent-shell.approved-sidebar-shell .sidebar{height:calc(100vh / 1.2)}
+
+/* 侧栏高度按缩放补偿，避免整页多出 200px 空滚动 */
+.sidebar{height:calc(100vh / 1.2) !important}
+
+/* 全站焦点样式统一 */
+.app-shell :is(button,a,summary):focus-visible{outline:2px solid #1964f7;outline-offset:2px}
+.app-shell :is(input,select,textarea):focus-visible{outline:none;border-color:#1964f7}
+
+/* button 按压反馈 */
+.app-shell :is(button,a){transition:transform 120ms ease-out,background-color 140ms ease-out,border-color 140ms ease-out,color 140ms ease-out,opacity 140ms ease-out}
+.app-shell button:not(:disabled):active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){.app-shell button:not(:disabled):active{transform:none}}
+
+.page-loading{padding:32px;color:#7b8aa1;font-size:13px}
+
+/* 按钮按压手感 v2 */
+.app-shell button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform 140ms cubic-bezier(.2,.8,.2,1),background-color 140ms ease-out,border-color 140ms ease-out,color 140ms ease-out,opacity 140ms ease-out}
+.app-shell button:not(:disabled):active{transform:scale(.98);transition-duration:0ms}
+.app-shell :is(button.text-button,button.sm-link,button.sm-add-account):not(:disabled):active{transform:none}
+.app-shell .rp-list-table tbody tr:active td{background:#f3f6fc}
+@media (prefers-reduced-motion:reduce){.app-shell button:not(:disabled):active{transform:none}}
