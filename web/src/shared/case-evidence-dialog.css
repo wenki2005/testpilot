@@ -38,3 +38,11 @@
 .ced-body{flex:1 1 auto;min-height:0;overflow:auto}
 .ced-shot{max-height:32vh;width:auto;max-width:100%;margin:0 auto;object-fit:contain;background:#f7f9fc}
 .ced-modal footer{position:sticky;bottom:0;background:#fff}
+
+/* 点击截图看大图 */
+.ced-shot{cursor:zoom-in}
+.ced-zoom{position:fixed;inset:0;z-index:10050;background:rgba(8,15,28,.92);display:flex;align-items:center;justify-content:center;padding:28px;cursor:zoom-out}
+.ced-zoom img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;background:#fff;border-radius:6px;box-shadow:0 18px 60px rgba(0,0,0,.55)}
+.ced-zoom-hint{position:absolute;top:14px;left:50%;transform:translateX(-50%);color:#e7edf8;font-size:13px;opacity:.85}
+
+.ced-shot-hint{margin:8px 0 0;text-align:center;font-size:12px;color:#8797ad}
