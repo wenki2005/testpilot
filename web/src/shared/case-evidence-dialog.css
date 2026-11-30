@@ -30,3 +30,11 @@
 .ced-reason-passed{background:#eafaf0;border:1px solid #c9efd9;color:#15803d}
 .ced-reason-blocked{background:#fff6e8;border:1px solid #f5e0bd;color:#b45309}
 .ced-reason-failed,.ced-reason-error{background:#fdeeee;border:1px solid #f6d3d3;color:#c81e1e}
+
+/* 弹窗高度收敛：内容区滚动，底部「上一条/下一条」始终可见 */
+.ced-mask{padding:40px 24px;align-items:center}
+.ced-modal{max-height:calc(100vh - 80px) !important;width:min(920px,calc(100vw - 48px)) !important;min-width:0 !important}
+.ced-modal header,.ced-modal footer{flex:0 0 auto}
+.ced-body{flex:1 1 auto;min-height:0;overflow:auto}
+.ced-shot{max-height:32vh;width:auto;max-width:100%;margin:0 auto;object-fit:contain;background:#f7f9fc}
+.ced-modal footer{position:sticky;bottom:0;background:#fff}
