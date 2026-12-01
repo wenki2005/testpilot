@@ -215,3 +215,9 @@
 .project-status-table td{padding-top:15px;padding-bottom:15px}
 
 .project-status-page .project-status-table td{padding-top:11px !important;padding-bottom:11px !important}
+
+/* 弹窗垂直居中，短列表不再贴着顶部 */
+.ps-mask{align-items:center;padding:32px 24px}
+.ps-modal{max-height:calc(100vh / 1.2 - 96px)}
+.ps-modal header,.ps-modal footer{flex:0 0 auto}
+.ps-modal .ps-body{flex:1 1 auto;min-height:0}
