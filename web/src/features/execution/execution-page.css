@@ -508,3 +508,24 @@
 /* 禁用主按钮：浅灰蓝，不再半透明蓝 */
 .sm-workbench .sm-primary:disabled{background:#eef2f8;border-color:#e3e9f2;color:#9aa8bd;opacity:1;cursor:not-allowed}
 .sm-workbench .sm-page-bar .sm-primary:disabled{background:#eef2f8;border-color:#e3e9f2;color:#9aa8bd;opacity:1}
+
+/* 选择用例弹窗：收紧排版 */
+.sm-modal .sm-heading{align-items:center;gap:10px;margin-bottom:10px}
+.sm-modal .sm-heading strong{font-size:13px;color:#5a6880;font-weight:500}
+.sm-modal .sm-heading>select{flex:0 0 auto;width:96px;height:30px;font-size:13px}
+.sm-case-toolbar{display:flex;align-items:center;gap:12px;margin:0 0 8px;padding:8px 12px;background:#f7f9fc;border:1px solid #eef2f8;border-radius:8px}
+.sm-case-toolbar label{margin:0;font-size:13px;color:#33415c}
+.sm-case-toolbar>select{flex:0 0 auto;width:132px;height:30px;font-size:13px}
+.sm-pack-cases{margin-top:2px}
+.sm-pack-row{align-items:center;gap:10px;padding:9px 8px;border-bottom:1px solid #f0f3f8;border-radius:6px}
+.sm-pack-row:hover{background:#fafbfe}
+.sm-pack-row>input{margin-top:0}
+.sm-pack-row details{min-width:0}
+.sm-pack-row summary{display:flex;align-items:center;gap:8px;list-style:none;font-size:14px;line-height:1.5;color:#16223c}
+.sm-pack-row summary::-webkit-details-marker{display:none}
+.sm-pack-row summary::marker{content:""}
+.sm-pack-row .sm-priority{margin:0;min-width:28px;text-align:center}
+.sm-pack-row>.sm-link{flex:0 0 auto;height:28px;min-height:28px;padding:0 12px;border:1px solid #cfd9e8;border-radius:4px;background:#fff;color:#2f7cf6;text-decoration:none;font-size:13px}
+.sm-pack-row>.sm-link:hover:not(:disabled){border-color:#2f7cf6;background:#eef4ff}
+.sm-case-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px;padding:12px 4px 0;border-top:1px solid #eef2f8;font-size:13px;color:#5a6880}
+.sm-case-maintenance{margin-top:10px;font-size:13px;color:#5a6880}
